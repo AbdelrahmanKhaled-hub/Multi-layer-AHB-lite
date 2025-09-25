@@ -1,0 +1,87 @@
+@verdi rc file Version 1.0
+[General]
+saveDB = TRUE
+relativePath = FALSE
+saveSingleView = FALSE
+saveNWaveWinId = 2
+VerdiVersion = Verdi_O-2018.09-SP2
+[KeyNote]
+Line1 = invoke directory: /home/ICer/Desktop/Multilayer_AHB_lite/sim_V1.1
+Line2 = command line: -sv AHB_arbiter.sv AHB_lite_master.sv AHB_multimaster.sv AHB_multimaster_tb.sv AHB_slave_if.sv Decoder.sv GPIO.sv Multiplexor_2to1.sv Mux.sv Register_File.sv Rst_sync.sv Timer.sv -ba 
+Line3 = current trace scope: AHB_multimaster_tb
+Line4 = memo:
+Line5 = Save Open Database Information: Yes
+Line6 = Path Option: Absolute Paths
+Line7 = Windows Option: All Windows
+[TestBench]
+ConstrViewShow = 0
+InherViewShow = 0
+FSDBMsgShow = 0
+AnnotationShow = 0
+Console = FALSE
+powerDumped = 0
+[hb]
+postSimFile = /home/ICer/Desktop/Multilayer_AHB_lite/sim_V1.1/AHB_multimaster.vcd.fsdb
+syncTime = 45000
+viewport = 0 20 1718 775 0 0 253 898
+activeNode = "AHB_multimaster_tb"
+activeScope = "AHB_multimaster_tb"
+activeFile = "AHB_multimaster_tb.sv"
+interactiveMode = False
+viewType = Source
+simulatorMode = False
+sourceBeginLine = 2
+baMode = False
+srcLineNum = True
+AutoWrap = True
+IdentifyFalseLogic = False
+syncSignal = False
+traceMode = Hierarchical
+showTraceInSchema = True
+paMode = False
+funcMode = False
+powerAwareAnnot = True
+amsAnnot = True
+traceCrossHier = True
+DnDtraceCrossHierOnly = True
+traceIncTopPort = False
+leadingZero = False
+signalPane = False
+Scope1 = "AHB_multimaster_tb"
+multipleSelection = 1 2 2 0 0
+sdfCheckUndef = FALSE
+simFlow = FALSE
+[hb.design]
+importCmd = "-sv" "AHB_arbiter.sv" "AHB_lite_master.sv" "AHB_multimaster.sv" "AHB_multimaster_tb.sv" "AHB_slave_if.sv" "Decoder.sv" "GPIO.sv" "Multiplexor_2to1.sv" "Mux.sv" "Register_File.sv" "Rst_sync.sv" "Timer.sv" 
+invokeDir = /home/ICer/Desktop/Multilayer_AHB_lite/sim_V1.1
+[hb.sourceTab.1]
+scope = AHB_multimaster_tb
+File = /home/ICer/Desktop/Multilayer_AHB_lite/sim_V1.1/AHB_multimaster_tb.sv
+Line = 3
+[hls]
+SessionFile = /home/ICer/Desktop/Multilayer_AHB_lite/sim_V1.1/Verdi.ses.hls
+[nMemoryManager]
+WaveformFile = /home/ICer/Desktop/Multilayer_AHB_lite/sim_V1.1/AHB_multimaster.vcd.fsdb
+UserActionNum = 0
+nMemWindowNum = 0
+[wave.0]
+viewPort = -10 20 1718 775 153 162
+primaryWindow = TRUE
+SessionFile = /home/ICer/Desktop/Multilayer_AHB_lite/sim_V1.1/Verdi.ses.wave.0
+displayGrid = FALSE
+hierarchicalName = FALSE
+snap = TRUE
+displayLeadingZeros = FALSE
+fixDelta = FALSE
+displayCursorMarker = FALSE
+autoUpdate = FALSE
+highlightGlitchs = FALSE
+waveformSyncCursorMarker = FALSE
+waveformSyncHorizontalRange = FALSE
+waveformSyncVerticalscroll = FALSE
+displayErrors = TRUE
+displayMsgSymbols = TRUE
+showMsgDescriptions = TRUE
+autoFit = FALSE
+displayDeltaY = FALSE
+centerCursor = FALSE

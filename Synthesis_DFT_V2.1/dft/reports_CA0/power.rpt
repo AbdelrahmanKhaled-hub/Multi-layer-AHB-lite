@@ -1,0 +1,177 @@
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+Warning: Design has unannotated primary inputs. (PWR-414)
+Warning: Design has unannotated sequential cell outputs. (PWR-415)
+ 
+****************************************
+Report : power
+        -hier
+        -analysis_effort low
+Design : AHB_multimaster_DFT
+Version: K-2015.06
+Date   : Sun Sep 21 22:01:24 2025
+****************************************
+
+
+Library(s) Used:
+
+    scmetro_tsmc_cl013g_rvt_ss_1p08v_125c (File: /home/IC/Si-vision/Project-AHB/Extended_Project/std_cells/scmetro_tsmc_cl013g_rvt_ss_1p08v_125c.db)
+
+
+Operating Conditions: scmetro_tsmc_cl013g_rvt_ss_1p08v_125c   Library: scmetro_tsmc_cl013g_rvt_ss_1p08v_125c
+Wire Load Model Mode: top
+
+
+Global Operating Voltage = 1.08 
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000pf
+    Time Units = 1ns
+    Dynamic Power Units = 1mW    (derived from V,C,T units)
+    Leakage Power Units = 1pW
+
+
+--------------------------------------------------------------------------------
+                                       Switch   Int      Leak     Total
+Hierarchy                              Power    Power    Power    Power    %
+--------------------------------------------------------------------------------
+AHB_multimaster_DFT                      11.890    5.353 6.71e+08   17.914 100.0
+  Timer_slave (Timer_test_1)           7.84e-04 1.49e-02 4.68e+06 2.03e-02   0.1
+    r92 (Timer_DW01_inc_0)             1.34e-05 2.35e-05 4.31e+05 4.68e-04   0.0
+    r94 (Timer_DW01_dec_0)             4.82e-05 5.77e-05 3.39e+05 4.45e-04   0.0
+  AHB_Timer_Interface_block (AHB_slave_if_test_1)
+                                       3.64e-04 7.73e-03 1.24e+06 9.33e-03   0.1
+  AHB_arbiter_Timer (AHB_arbiter_1)    1.55e-04 3.13e-04 3.35e+05 8.03e-04   0.0
+  GPIO_slave (GPIO_test_1)             4.24e-03 1.15e-02 1.55e+06 1.73e-02   0.1
+  AHB_GPIO_Interface_block (AHB_slave_if_test_2)
+                                       3.38e-04 7.44e-03 1.24e+06 9.02e-03   0.1
+  AHB_arbiter_GPIO (AHB_arbiter_2)     2.47e-05 4.00e-05 3.30e+05 3.94e-04   0.0
+  Register_File_slave (Register_File_test_1)
+                                       5.07e-03 4.95e-02 2.01e+07 7.46e-02   0.4
+  AHB_Register_file_Interface_block (AHB_slave_if_test_0)
+                                       4.21e-04 8.13e-03 1.26e+06 9.81e-03   0.1
+  AHB_arbiter_RF (AHB_arbiter_0)       5.61e-05 8.20e-05 3.35e+05 4.73e-04   0.0
+  AHB_Multiplexer_block (Mux_test_1)   1.62e-03 3.79e-02 5.01e+06 4.45e-02   0.2
+  AHB_Decoder_block (Decoder)          2.52e-05 2.84e-05 1.67e+04 7.03e-05   0.0
+  AHB_Master_B_Interface_block (AHB_lite_master_test_1)
+                                       1.17e-02 3.78e-02 1.74e+07 6.69e-02   0.4
+    r194 (AHB_lite_master_1_DW01_inc_2)
+                                       8.95e-05 5.52e-04 4.37e+05 1.08e-03   0.0
+    r195 (AHB_lite_master_1_DW01_add_9)
+                                       9.86e-05 5.17e-04 5.84e+05 1.20e-03   0.0
+    r196 (AHB_lite_master_1_DW01_add_8)
+                                       9.69e-05 5.07e-04 5.70e+05 1.17e-03   0.0
+    add_157_S2 (AHB_lite_master_1_DW01_inc_0)
+                                       3.86e-05 2.78e-04 4.40e+05 7.56e-04   0.0
+    add_158_S2 (AHB_lite_master_1_DW01_add_7)
+                                       5.52e-05 2.47e-04 4.53e+05 7.55e-04   0.0
+    add_159_S2 (AHB_lite_master_1_DW01_add_6)
+                                       5.40e-05 2.46e-04 4.42e+05 7.42e-04   0.0
+    add_180_S2_aco (AHB_lite_master_1_DW01_add_5)
+                                       9.54e-05 5.23e-04 4.57e+05 1.08e-03   0.0
+    add_181_S2_aco (AHB_lite_master_1_DW01_add_4)
+                                       9.17e-05 5.14e-04 4.47e+05 1.05e-03   0.0
+    add_187_S2_aco (AHB_lite_master_1_DW01_add_3)
+                                       1.12e-04 5.43e-04 5.92e+05 1.25e-03   0.0
+    add_188_S2_aco (AHB_lite_master_1_DW01_add_2)
+                                       9.15e-05 5.12e-04 4.47e+05 1.05e-03   0.0
+    add_194_S2_aco (AHB_lite_master_1_DW01_add_1)
+                                       1.08e-04 5.44e-04 5.92e+05 1.24e-03   0.0
+    add_195_S2_aco (AHB_lite_master_1_DW01_add_0)
+                                       1.03e-04 5.33e-04 5.76e+05 1.21e-03   0.0
+    sub_201_S2 (AHB_lite_master_1_DW01_sub_8)
+                                       1.56e-04 5.80e-04 5.84e+05 1.32e-03   0.0
+    sub_205_S2 (AHB_lite_master_1_DW01_sub_7)
+                                       1.55e-04 5.72e-04 5.71e+05 1.30e-03   0.0
+    sub_209_S2 (AHB_lite_master_1_DW01_sub_6)
+                                       1.50e-04 5.54e-04 5.55e+05 1.26e-03   0.0
+    sub_218_S2 (AHB_lite_master_1_DW01_sub_5)
+                                       1.62e-04 5.81e-04 5.86e+05 1.33e-03   0.0
+    sub_222_S2 (AHB_lite_master_1_DW01_sub_4)
+                                       1.56e-04 5.77e-04 5.71e+05 1.30e-03   0.0
+    sub_226_S2 (AHB_lite_master_1_DW01_sub_3)
+                                       1.70e-04 5.57e-04 5.51e+05 1.28e-03   0.0
+    sub_235_S2 (AHB_lite_master_1_DW01_sub_2)
+                                       1.58e-04 5.83e-04 5.86e+05 1.33e-03   0.0
+    sub_239_S2 (AHB_lite_master_1_DW01_sub_1)
+                                       1.79e-04 5.72e-04 5.73e+05 1.32e-03   0.0
+    sub_243_S2 (AHB_lite_master_1_DW01_sub_0)
+                                       1.76e-04 5.58e-04 5.58e+05 1.29e-03   0.0
+  AHB_Master_A_Interface_block (AHB_lite_master_test_0)
+                                       8.28e-03 3.59e-02 1.73e+07 6.15e-02   0.3
+    r194 (AHB_lite_master_0_DW01_inc_2)
+                                       8.90e-05 5.72e-04 4.37e+05 1.10e-03   0.0
+    r195 (AHB_lite_master_0_DW01_add_9)
+                                       9.02e-05 5.11e-04 5.71e+05 1.17e-03   0.0
+    r196 (AHB_lite_master_0_DW01_add_8)
+                                       8.83e-05 5.05e-04 5.57e+05 1.15e-03   0.0
+    add_157_S2 (AHB_lite_master_0_DW01_inc_0)
+                                       1.64e-05 1.13e-04 4.35e+05 5.64e-04   0.0
+    add_158_S2 (AHB_lite_master_0_DW01_add_7)
+                                       2.16e-05 9.80e-05 4.41e+05 5.61e-04   0.0
+    add_159_S2 (AHB_lite_master_0_DW01_add_6)
+                                       2.09e-05 9.51e-05 4.31e+05 5.47e-04   0.0
+    add_180_S2_aco (AHB_lite_master_0_DW01_add_5)
+                                       9.64e-05 5.25e-04 5.88e+05 1.21e-03   0.0
+    add_181_S2_aco (AHB_lite_master_0_DW01_add_4)
+                                       9.41e-05 5.21e-04 5.76e+05 1.19e-03   0.0
+    add_187_S2_aco (AHB_lite_master_0_DW01_add_3)
+                                       9.95e-05 5.29e-04 5.92e+05 1.22e-03   0.0
+    add_188_S2_aco (AHB_lite_master_0_DW01_add_2)
+                                       8.78e-05 5.08e-04 4.46e+05 1.04e-03   0.0
+    add_194_S2_aco (AHB_lite_master_0_DW01_add_1)
+                                       9.65e-05 5.29e-04 5.92e+05 1.22e-03   0.0
+    add_195_S2_aco (AHB_lite_master_0_DW01_add_0)
+                                       9.28e-05 5.23e-04 5.76e+05 1.19e-03   0.0
+    sub_201_S2 (AHB_lite_master_0_DW01_sub_8)
+                                       1.99e-04 7.19e-04 5.90e+05 1.51e-03   0.0
+    sub_205_S2 (AHB_lite_master_0_DW01_sub_7)
+                                       1.93e-04 7.07e-04 5.74e+05 1.47e-03   0.0
+    sub_209_S2 (AHB_lite_master_0_DW01_sub_6)
+                                       1.85e-04 6.84e-04 5.59e+05 1.43e-03   0.0
+    sub_218_S2 (AHB_lite_master_0_DW01_sub_5)
+                                       1.93e-04 7.02e-04 5.88e+05 1.48e-03   0.0
+    sub_222_S2 (AHB_lite_master_0_DW01_sub_4)
+                                       1.86e-04 6.96e-04 5.74e+05 1.46e-03   0.0
+    sub_226_S2 (AHB_lite_master_0_DW01_sub_3)
+                                       2.05e-04 6.73e-04 5.56e+05 1.43e-03   0.0
+    sub_235_S2 (AHB_lite_master_0_DW01_sub_2)
+                                       1.92e-04 7.07e-04 5.89e+05 1.49e-03   0.0
+    sub_239_S2 (AHB_lite_master_0_DW01_sub_1)
+                                       2.10e-04 6.78e-04 5.77e+05 1.47e-03   0.0
+    sub_243_S2 (AHB_lite_master_0_DW01_sub_0)
+                                       2.08e-04 6.69e-04 5.62e+05 1.44e-03   0.0
+  RiscV (RV32I_pipelined_test_1)          0.192    5.019 6.00e+08    5.811  32.4
+    result_mux (Mux_3to1_1)            1.74e-04 2.00e-04 3.13e+05 6.88e-04   0.0
+    writeback_reg (Write_back_register_test_1)
+                                       1.02e-03 2.92e-02 3.14e+06 3.34e-02   0.2
+    data_memory (Data_Mem_test_1)      7.63e-02    2.267 2.62e+08    2.605  14.5
+    memory_reg (Memory_register_test_1)
+                                       8.39e-04 2.05e-02 2.16e+06 2.35e-02   0.1
+    pc_adder (PC_Adder)                8.77e-05 6.15e-04 9.07e+05 1.61e-03   0.0
+      add_8 (PC_Adder_DW01_add_0)      8.77e-05 6.15e-04 9.07e+05 1.61e-03   0.0
+    alu (ALU)                          6.81e-04 1.90e-03 2.77e+06 5.35e-03   0.0
+      add_14 (ALU_DW01_add_0)          1.13e-04 7.21e-04 9.04e+05 1.74e-03   0.0
+      sub_15 (ALU_DW01_sub_0)          1.60e-04 6.08e-04 1.03e+06 1.79e-03   0.0
+    alu_src_mux (Mux_2to1_1)           3.07e-04 1.89e-04 1.95e+05 6.91e-04   0.0
+    muxB (Mux_3to1_2)                  7.10e-05 2.15e-04 3.08e+05 5.94e-04   0.0
+    muxA (Mux_3to1_0)                  2.52e-04 2.17e-04 3.08e+05 7.76e-04   0.0
+    execute_reg (Execute_register_test_1)
+                                       1.59e-03 3.69e-02 4.85e+06 4.34e-02   0.2
+    sign_extend (Sign_extend)          5.74e-05 1.30e-04 1.79e+05 3.66e-04   0.0
+    register_file (Reg_file_test_1)    1.67e-02    0.374 5.58e+07    0.446   2.5
+    control_unit (Control_Unit)        3.35e-05 3.72e-05 7.23e+04 1.43e-04   0.0
+    decode_reg (Decode_register_test_1)
+                                       8.62e-04 1.88e-02 2.51e+06 2.22e-02   0.1
+    instruction_memory (instruction_mem_test_1)
+                                       9.12e-02    2.262 2.62e+08    2.615  14.6
+    pc_increment (PC_increment)        6.36e-05 1.76e-04 4.39e+05 6.79e-04   0.0
+      add_7 (PC_increment_DW01_add_0)  5.14e-05 1.62e-04 4.35e+05 6.49e-04   0.0
+    program_counter (Program_counter_test_1)
+                                       3.05e-04 7.51e-03 9.56e+05 8.78e-03   0.0
+    pc_mux (Mux_2to1_0)                6.34e-05 1.45e-04 1.97e+05 4.06e-04   0.0
+    hazard_unit (Hazard_unit)          7.56e-05 2.92e-04 4.09e+05 7.76e-04   0.0
+  Reset_synchronizer (Rst_sync)        1.30e-06 4.15e-04 3.15e+04 4.47e-04   0.0
+  DFT_sync_rst (Multiplexor_2to1_2)    1.68e-06 4.92e-06 9.23e+03 1.58e-05   0.0
+  DFT_rst (Multiplexor_2to1_0)         5.68e-06 5.98e-06 9.10e+03 2.08e-05   0.0
+  DFT_clock (Multiplexor_2to1_1)         11.664    0.121 2.42e+04   11.785  65.8
+1

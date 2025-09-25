@@ -1,0 +1,20 @@
+ 
+****************************************
+Report : clocks
+Design : AHB_multimaster
+Version: K-2015.06
+Date   : Sun Sep 21 20:48:33 2025
+****************************************
+
+Attributes:
+    d - dont_touch_network
+    f - fix_hold
+    p - propagated_clock
+    G - generated_clock
+    g - lib_generated_clock
+
+Clock          Period   Waveform            Attrs     Sources
+--------------------------------------------------------------------------------
+MASTER_CLK      20.00   {0 10}              d         {HCLK}
+--------------------------------------------------------------------------------
+1

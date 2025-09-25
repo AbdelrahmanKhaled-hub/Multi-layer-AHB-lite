@@ -1,0 +1,132 @@
+Magic 271485
+Revision Verdi_O-2018.09-SP2
+
+; Window Layout <x> <y> <width> <height> <signalwidth> <valuewidth>
+viewPort -10 20 1718 775 153 162
+
+; File list:
+; openDirFile [-d delimiter] [-s time_offset] [-rf auto_bus_rule_file] path_name file_name
+openDirFile -d / "" "/home/ICer/Desktop/Multilayer_AHB_lite/sim_V1.1/AHB_multimaster.vcd" "/home/ICer/Desktop/Multilayer_AHB_lite/sim_V1.1/AHB_multimaster.vcd.fsdb"
+
+; file time scale:
+; fileTimeScale ### s|ms|us|ns|ps
+
+; signal spacing:
+signalSpacing 5
+
+; windowTimeUnit is used for zoom, cursor & marker
+; waveform viewport range
+zoom 14856.774194 104856.774194
+cursor 45000.000000
+marker 0.000000
+
+; user define markers
+; userMarker time_pos marker_name color linestyle
+; visible top row signal index
+top 0
+; marker line index
+markerPos 49
+
+; event list
+; addEvent event_name event_expression
+; curEvent event_name
+
+
+
+COMPLEX_EVENT_BEGIN
+
+
+COMPLEX_EVENT_END
+
+
+
+; toolbar current search type
+; curSTATUS search_type
+curSTATUS ByChange
+
+
+aliasmapname AHB_lite_master.cs
+nalias IDLE		2'b00		NULL
+nalias BUSY		2'b01		NULL
+nalias NONSEQ		2'b10		NULL
+nalias SEQ		2'b11		NULL
+
+addGroup "Global_signals"
+activeDirFile "" "/home/ICer/Desktop/Multilayer_AHB_lite/sim_V1.1/AHB_multimaster.vcd.fsdb"
+addSignal -h 15 /AHB_multimaster_tb/DUT/AHB_Master_A_Interface_block/HRESETn
+addSignal -h 15 -holdScope HCLK
+addGroup "Master_A"
+addSignal -c ID_ORANGE5 -ls solid -lw 1 -h 15 -UNSIGNED -HEX /AHB_multimaster_tb/DUT/AHB_Master_A_Interface_block/PADDR[31:0]
+addSignal -c ID_ORANGE5 -ls solid -lw 1 -h 15 -holdScope PWRITE
+addSignal -c ID_ORANGE5 -ls solid -lw 1 -h 15 -UNSIGNED -HEX -holdScope PSIZE[1:0]
+addSignal -c ID_ORANGE5 -ls solid -lw 1 -h 15 -UNSIGNED -HEX -holdScope PWDATA[31:0]
+addSignal -c ID_ORANGE5 -ls solid -lw 1 -h 15 -UNSIGNED -HEX -holdScope PRDATA[31:0]
+addSignal -c ID_ORANGE5 -ls solid -lw 1 -h 15 -holdScope PREADY
+addSignal -c ID_ORANGE5 -ls solid -lw 1 -h 15 -holdScope PRESP
+addSignal -c ID_GREEN4 -ls solid -lw 1 -h 15 -UNSIGNED -HEX -holdScope HADDR[31:0]
+addSignal -c ID_GREEN4 -ls solid -lw 1 -h 15 -holdScope HWRITE
+addSignal -c ID_GREEN4 -ls solid -lw 1 -h 15 -UNSIGNED -HEX -holdScope HSIZE[1:0]
+addSignal -c ID_GREEN4 -ls solid -lw 1 -h 15 -UNSIGNED -HEX -holdScope HWDATA[31:0]
+addSignal -c ID_GREEN4 -ls solid -lw 1 -h 15 -UNSIGNED -HEX -holdScope HRDATA[31:0]
+addSignal -c ID_GREEN4 -ls solid -lw 1 -h 15 -holdScope HREADY
+addSignal -c ID_GREEN4 -ls solid -lw 1 -h 15 -holdScope HRESP
+addGroup "Master_B"
+addSignal -c ID_ORANGE5 -ls solid -lw 1 -h 15 -UNSIGNED -HEX /AHB_multimaster_tb/DUT/AHB_Master_B_Interface_block/PADDR[31:0]
+addSignal -c ID_ORANGE5 -ls solid -lw 1 -h 15 -holdScope PWRITE
+addSignal -c ID_ORANGE5 -ls solid -lw 1 -h 15 -UNSIGNED -HEX -holdScope PSIZE[1:0]
+addSignal -c ID_ORANGE5 -ls solid -lw 1 -h 15 -UNSIGNED -HEX -holdScope PWDATA[31:0]
+addSignal -c ID_ORANGE5 -ls solid -lw 1 -h 15 -UNSIGNED -HEX -holdScope PRDATA[31:0]
+addSignal -c ID_ORANGE5 -ls solid -lw 1 -h 15 -holdScope PREADY
+addSignal -c ID_ORANGE5 -ls solid -lw 1 -h 15 -holdScope PRESP
+addSignal -c ID_GREEN4 -ls solid -lw 1 -h 15 -UNSIGNED -HEX -holdScope HADDR[31:0]
+addSignal -c ID_GREEN4 -ls solid -lw 1 -h 15 -holdScope HWRITE
+addSignal -c ID_GREEN4 -ls solid -lw 1 -h 15 -UNSIGNED -HEX -holdScope HSIZE[1:0]
+addSignal -c ID_GREEN4 -ls solid -lw 1 -h 15 -UNSIGNED -HEX -holdScope HWDATA[31:0]
+addSignal -c ID_GREEN4 -ls solid -lw 1 -h 15 -UNSIGNED -HEX -holdScope HRDATA[31:0]
+addSignal -c ID_GREEN4 -ls solid -lw 1 -h 15 -holdScope HREADY
+addSignal -c ID_GREEN4 -ls solid -lw 1 -h 15 -holdScope HRESP
+addGroup "Register_file"
+addSignal -c ID_PURPLE5 -ls solid -lw 1 -h 15 -UNSIGNED -HEX /AHB_multimaster_tb/DUT/Register_File_slave/wd_data[31:0]
+addSignal -c ID_PURPLE5 -ls solid -lw 1 -h 15 -UNSIGNED -HEX -holdScope rd_data[31:0]
+addGroup "Timer" -e FALSE
+addSignal -c ID_BLUE5 -ls solid -lw 1 -h 15 -UNSIGNED -HEX /AHB_multimaster_tb/DUT/Timer_slave/load[31:0]
+addSignal -c ID_BLUE5 -ls solid -lw 1 -h 15 -UNSIGNED -HEX -holdScope mode[2:0]
+addSignal -c ID_BLUE5 -ls solid -lw 1 -h 15 -UNSIGNED -HEX -holdScope counter_value[31:0]
+addGroup "GPIO"
+addSignal -h 15 /AHB_multimaster_tb/DUT/GPIO_slave/GPIO_in_portA[7:0]
+addSignal -h 15 -holdScope GPIO_in_portB[7:0]
+addSignal -h 15 -holdScope GPIO_in_portC[7:0]
+addSignal -h 15 -holdScope GPIO_in_portD[7:0]
+addSignal -h 15 -holdScope GPIO_out_portA[7:0]
+addSignal -h 15 -holdScope GPIO_out_portB[7:0]
+addSignal -h 15 -holdScope GPIO_out_portC[7:0]
+addSignal -h 15 -holdScope GPIO_out_portD[7:0]
+addGroup "G7"
+
+; getSignalForm Scope Hierarchy Status
+; active file of getSignalForm
+activeDirFile "" "/home/ICer/Desktop/Multilayer_AHB_lite/sim_V1.1/AHB_multimaster.vcd.fsdb"
+
+GETSIGNALFORM_SCOPE_HIERARCHY_BEGIN
+getSignalForm close
+
+"/AHB_multimaster_tb"
+"/AHB_multimaster_tb/DUT"
+"/AHB_multimaster_tb/DUT/GPIO_slave"
+"/AHB_multimaster_tb/DUT/Register_File_slave"
+
+SCOPE_LIST_BEGIN
+"/AHB_multimaster_tb"
+"/AHB_multimaster_tb/DUT"
+"/AHB_multimaster_tb/DUT/AHB_Decoder_block"
+"/AHB_multimaster_tb/DUT/AHB_GPIO_Interface_block"
+"/AHB_multimaster_tb/DUT/AHB_Master_A_Interface_block"
+"/AHB_multimaster_tb/DUT/AHB_Master_B_Interface_block"
+"/AHB_multimaster_tb/DUT/Register_File_slave"
+"/AHB_multimaster_tb/DUT/Timer_slave"
+"/AHB_multimaster_tb/DUT/GPIO_slave"
+SCOPE_LIST_END
+
+GETSIGNALFORM_SCOPE_HIERARCHY_END
+
+

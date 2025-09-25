@@ -1,0 +1,21 @@
+ 
+****************************************
+Report : clocks
+Design : AHB_multimaster_DFT
+Version: K-2015.06
+Date   : Sun Sep 21 22:01:25 2025
+****************************************
+
+Attributes:
+    d - dont_touch_network
+    f - fix_hold
+    p - propagated_clock
+    G - generated_clock
+    g - lib_generated_clock
+
+Clock          Period   Waveform            Attrs     Sources
+--------------------------------------------------------------------------------
+CLK            100.00   {0 50}              d         {HCLK}
+DFTCLK        1000.00   {0 500}             d         {scan_clk}
+--------------------------------------------------------------------------------
+1

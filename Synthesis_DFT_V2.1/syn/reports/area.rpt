@@ -1,0 +1,161 @@
+ 
+****************************************
+Report : area
+Design : AHB_multimaster
+Version: K-2015.06
+Date   : Sun Sep 21 20:48:27 2025
+****************************************
+
+Library(s) Used:
+
+    scmetro_tsmc_cl013g_rvt_ss_1p08v_125c (File: /home/IC/Si-vision/Project-AHB/Extended_Project/std_cells/scmetro_tsmc_cl013g_rvt_ss_1p08v_125c.db)
+
+Number of ports:                         9790
+Number of nets:                         67218
+Number of cells:                        58853
+Number of combinational cells:          39679
+Number of sequential cells:             19092
+Number of macros/black boxes:               0
+Number of buf/inv:                       6827
+Number of references:                      16
+
+Combinational area:             428711.829484
+Buf/Inv area:                    30823.656545
+Noncombinational area:          419872.434696
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (No wire load specified)
+
+Total cell area:                848584.264181
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area              Local cell area
+                                  --------------------  -------------------------------- 
+Hierarchical cell                 Absolute     Percent  Combi-       Noncombi-    Black-
+                                  Total        Total    national     national     boxes   Design
+--------------------------------  -----------  -------  -----------  -----------  ------  ----------------------------
+AHB_multimaster                   848584.2642    100.0     207.0992       0.0000  0.0000  AHB_multimaster
+AHB_Decoder_block                     51.7748      0.0      51.7748       0.0000  0.0000  Decoder
+AHB_GPIO_Interface_block            1547.3605      0.2     535.3985    1011.9620  0.0000  AHB_slave_if_2
+AHB_Master_A_Interface_block       20386.3277      2.4    5741.1193    2879.3849  0.0000  AHB_lite_master_0
+AHB_Master_A_Interface_block/add_157_S2
+                                     474.2101      0.1     474.2101       0.0000  0.0000  AHB_lite_master_0_DW01_inc_0
+AHB_Master_A_Interface_block/add_158_S2
+                                     530.6917      0.1     530.6917       0.0000  0.0000  AHB_lite_master_0_DW01_add_7
+AHB_Master_A_Interface_block/add_159_S2
+                                     517.7480      0.1     517.7480       0.0000  0.0000  AHB_lite_master_0_DW01_add_6
+AHB_Master_A_Interface_block/add_180_S2_aco
+                                     636.5947      0.1     636.5947       0.0000  0.0000  AHB_lite_master_0_DW01_add_5
+AHB_Master_A_Interface_block/add_181_S2_aco
+                                     623.6510      0.1     623.6510       0.0000  0.0000  AHB_lite_master_0_DW01_add_4
+AHB_Master_A_Interface_block/add_187_S2_aco
+                                     640.1248      0.1     640.1248       0.0000  0.0000  AHB_lite_master_0_DW01_add_3
+AHB_Master_A_Interface_block/add_188_S2_aco
+                                     533.0451      0.1     533.0451       0.0000  0.0000  AHB_lite_master_0_DW01_add_2
+AHB_Master_A_Interface_block/add_194_S2_aco
+                                     640.1248      0.1     640.1248       0.0000  0.0000  AHB_lite_master_0_DW01_add_1
+AHB_Master_A_Interface_block/add_195_S2_aco
+                                     623.6510      0.1     623.6510       0.0000  0.0000  AHB_lite_master_0_DW01_add_0
+AHB_Master_A_Interface_block/r194    474.2101      0.1     474.2101       0.0000  0.0000  AHB_lite_master_0_DW01_inc_2
+AHB_Master_A_Interface_block/r195    618.9442      0.1     618.9442       0.0000  0.0000  AHB_lite_master_0_DW01_add_9
+AHB_Master_A_Interface_block/r196    602.4704      0.1     602.4704       0.0000  0.0000  AHB_lite_master_0_DW01_add_8
+AHB_Master_A_Interface_block/sub_201_S2
+                                     550.6956      0.1     550.6956       0.0000  0.0000  AHB_lite_master_0_DW01_sub_8
+AHB_Master_A_Interface_block/sub_205_S2
+                                     537.7519      0.1     537.7519       0.0000  0.0000  AHB_lite_master_0_DW01_sub_7
+AHB_Master_A_Interface_block/sub_209_S2
+                                     518.9247      0.1     518.9247       0.0000  0.0000  AHB_lite_master_0_DW01_sub_6
+AHB_Master_A_Interface_block/sub_218_S2
+                                     548.3422      0.1     548.3422       0.0000  0.0000  AHB_lite_master_0_DW01_sub_5
+AHB_Master_A_Interface_block/sub_222_S2
+                                     535.3985      0.1     535.3985       0.0000  0.0000  AHB_lite_master_0_DW01_sub_4
+AHB_Master_A_Interface_block/sub_226_S2
+                                     524.8082      0.1     524.8082       0.0000  0.0000  AHB_lite_master_0_DW01_sub_3
+AHB_Master_A_Interface_block/sub_235_S2
+                                     557.7558      0.1     557.7558       0.0000  0.0000  AHB_lite_master_0_DW01_sub_2
+AHB_Master_A_Interface_block/sub_239_S2
+                                     544.8121      0.1     544.8121       0.0000  0.0000  AHB_lite_master_0_DW01_sub_1
+AHB_Master_A_Interface_block/sub_243_S2
+                                     531.8684      0.1     531.8684       0.0000  0.0000  AHB_lite_master_0_DW01_sub_0
+AHB_Master_B_Interface_block       20560.4793      2.4    6058.8283    2874.6781  0.0000  AHB_lite_master_1
+AHB_Master_B_Interface_block/add_157_S2
+                                     474.2101      0.1     474.2101       0.0000  0.0000  AHB_lite_master_1_DW01_inc_0
+AHB_Master_B_Interface_block/add_158_S2
+                                     530.6917      0.1     530.6917       0.0000  0.0000  AHB_lite_master_1_DW01_add_7
+AHB_Master_B_Interface_block/add_159_S2
+                                     517.7480      0.1     517.7480       0.0000  0.0000  AHB_lite_master_1_DW01_add_6
+AHB_Master_B_Interface_block/add_180_S2_aco
+                                     558.9325      0.1     558.9325       0.0000  0.0000  AHB_lite_master_1_DW01_add_5
+AHB_Master_B_Interface_block/add_181_S2_aco
+                                     545.9888      0.1     545.9888       0.0000  0.0000  AHB_lite_master_1_DW01_add_4
+AHB_Master_B_Interface_block/add_187_S2_aco
+                                     633.0646      0.1     633.0646       0.0000  0.0000  AHB_lite_master_1_DW01_add_3
+AHB_Master_B_Interface_block/add_188_S2_aco
+                                     531.8684      0.1     531.8684       0.0000  0.0000  AHB_lite_master_1_DW01_add_2
+AHB_Master_B_Interface_block/add_194_S2_aco
+                                     633.0646      0.1     633.0646       0.0000  0.0000  AHB_lite_master_1_DW01_add_1
+AHB_Master_B_Interface_block/add_195_S2_aco
+                                     616.5908      0.1     616.5908       0.0000  0.0000  AHB_lite_master_1_DW01_add_0
+AHB_Master_B_Interface_block/r194    474.2101      0.1     474.2101       0.0000  0.0000  AHB_lite_master_1_DW01_inc_2
+AHB_Master_B_Interface_block/r195    629.5345      0.1     629.5345       0.0000  0.0000  AHB_lite_master_1_DW01_add_9
+AHB_Master_B_Interface_block/r196    613.0607      0.1     613.0607       0.0000  0.0000  AHB_lite_master_1_DW01_add_8
+AHB_Master_B_Interface_block/sub_201_S2
+                                     550.6956      0.1     550.6956       0.0000  0.0000  AHB_lite_master_1_DW01_sub_8
+AHB_Master_B_Interface_block/sub_205_S2
+                                     537.7519      0.1     537.7519       0.0000  0.0000  AHB_lite_master_1_DW01_sub_7
+AHB_Master_B_Interface_block/sub_209_S2
+                                     524.8082      0.1     524.8082       0.0000  0.0000  AHB_lite_master_1_DW01_sub_6
+AHB_Master_B_Interface_block/sub_218_S2
+                                     554.2257      0.1     554.2257       0.0000  0.0000  AHB_lite_master_1_DW01_sub_5
+AHB_Master_B_Interface_block/sub_222_S2
+                                     541.2820      0.1     541.2820       0.0000  0.0000  AHB_lite_master_1_DW01_sub_4
+AHB_Master_B_Interface_block/sub_226_S2
+                                     524.8082      0.1     524.8082       0.0000  0.0000  AHB_lite_master_1_DW01_sub_3
+AHB_Master_B_Interface_block/sub_235_S2
+                                     557.7558      0.1     557.7558       0.0000  0.0000  AHB_lite_master_1_DW01_sub_2
+AHB_Master_B_Interface_block/sub_239_S2
+                                     544.8121      0.1     544.8121       0.0000  0.0000  AHB_lite_master_1_DW01_sub_1
+AHB_Master_B_Interface_block/sub_243_S2
+                                     531.8684      0.1     531.8684       0.0000  0.0000  AHB_lite_master_1_DW01_sub_0
+AHB_Multiplexer_block               7383.7924      0.9    2048.6347    5335.1577  0.0000  Mux
+AHB_Register_file_Interface_block   1552.0673      0.2     535.3985    1016.6688  0.0000  AHB_slave_if_0
+AHB_Timer_Interface_block           1547.3605      0.2     535.3985    1011.9620  0.0000  AHB_slave_if_1
+AHB_arbiter_GPIO                     746.0278      0.1     746.0278       0.0000  0.0000  AHB_arbiter_2
+AHB_arbiter_RF                       746.0278      0.1     746.0278       0.0000  0.0000  AHB_arbiter_0
+AHB_arbiter_Timer                    746.0278      0.1     746.0278       0.0000  0.0000  AHB_arbiter_1
+GPIO_slave                          1860.3627      0.2     704.8433    1155.5194  0.0000  GPIO
+Register_File_slave                27002.9120      3.2   20349.8502    6653.0617  0.0000  Register_File
+Reset_synchronizer                    51.7748      0.0       0.0000      51.7748  0.0000  Rst_sync
+RiscV                             758259.5948     89.4     230.6332       0.0000  0.0000  RV32I_pipelined
+RiscV/alu                           3451.2611      0.4    1422.6303       0.0000  0.0000  ALU
+RiscV/alu/add_14                     956.6571      0.1     956.6571       0.0000  0.0000  ALU_DW01_add_0
+RiscV/alu/sub_15                    1071.9737      0.1    1071.9737       0.0000  0.0000  ALU_DW01_sub_0
+RiscV/alu_src_mux                    333.0061      0.0     333.0061       0.0000  0.0000  Mux_2to1_1
+RiscV/control_unit                   131.7904      0.0     131.7904       0.0000  0.0000  Control_Unit
+RiscV/data_memory                 332708.3934     39.2  157736.6400  174971.7534  0.0000  Data_Mem
+RiscV/decode_reg                    3504.2126      0.4    1019.0222    2485.1904  0.0000  Decode_register
+RiscV/execute_reg                   6103.5429      0.7    1314.3739    4789.1689  0.0000  Execute_register
+RiscV/hazard_unit                    502.4509      0.1     502.4509       0.0000  0.0000  Hazard_unit
+RiscV/instruction_memory          331414.0234     39.1  157902.5547  173511.4688  0.0000  instruction_mem
+RiscV/memory_reg                    2769.9518      0.3      51.7748    2718.1770  0.0000  Memory_register
+RiscV/muxA                           475.3868      0.1     475.3868       0.0000  0.0000  Mux_3to1_0
+RiscV/muxB                           475.3868      0.1     475.3868       0.0000  0.0000  Mux_3to1_2
+RiscV/pc_adder                       960.1872      0.1       0.0000       0.0000  0.0000  PC_Adder
+RiscV/pc_adder/add_8                 960.1872      0.1     960.1872       0.0000  0.0000  PC_Adder_DW01_add_0
+RiscV/pc_increment                   522.4548      0.1       4.7068       0.0000  0.0000  PC_increment
+RiscV/pc_increment/add_7             517.7480      0.1     517.7480       0.0000  0.0000  PC_increment_DW01_add_0
+RiscV/pc_mux                         341.2430      0.0     341.2430       0.0000  0.0000  Mux_2to1_0
+RiscV/program_counter               1133.1621      0.1       3.5301    1129.6320  0.0000  Program_counter
+RiscV/register_file                68541.5996      8.1   36008.1973   32533.4023  0.0000  Reg_file
+RiscV/result_mux                     480.0936      0.1     480.0936       0.0000  0.0000  Mux_3to1_1
+RiscV/sign_extend                    238.8701      0.0     238.8701       0.0000  0.0000  Sign_extend
+RiscV/writeback_reg                 3941.9450      0.5      84.7224    3857.2226  0.0000  Write_back_register
+Timer_slave                         5935.2749      0.7    3167.6765    1886.2501  0.0000  Timer
+Timer_slave/r92                      474.2101      0.1     474.2101       0.0000  0.0000  Timer_DW01_inc_0
+Timer_slave/r94                      407.1382      0.0     407.1382       0.0000  0.0000  Timer_DW01_dec_0
+--------------------------------  -----------  -------  -----------  -----------  ------  ----------------------------
+Total                                                   428711.8295  419872.4347  0.0000
+
+1

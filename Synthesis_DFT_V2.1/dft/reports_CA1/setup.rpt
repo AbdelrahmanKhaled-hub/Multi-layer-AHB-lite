@@ -1,0 +1,2525 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 20
+Design : AHB_multimaster_DFT
+Version: K-2015.06
+Date   : Sun Sep 21 22:09:34 2025
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: scmetro_tsmc_cl013g_rvt_ss_1p08v_125c   Library: scmetro_tsmc_cl013g_rvt_ss_1p08v_125c
+Wire Load Model Mode: top
+
+  Startpoint: Reset_synchronizer/Q1_reg/CK
+              (internal path startpoint clocked by CLK)
+  Endpoint: Reset_synchronizer/sync_rst_n_reg
+            (rising edge-triggered flip-flop clocked by CLK)
+  Path Group: CLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.00       0.00 r
+  Reset_synchronizer/Q1_reg/CK (SDFFRQX2M)                0.00       0.00 r
+  Reset_synchronizer/Q1_reg/Q (SDFFRQX2M)                 0.43       0.43 f
+  Reset_synchronizer/sync_rst_n_reg/D (SDFFRQX1M)         0.00       0.43 f
+  data arrival time                                                  0.43
+
+  clock CLK (rise edge)                                 100.00     100.00
+  clock network delay (ideal)                             0.00     100.00
+  clock uncertainty                                      -0.20      99.80
+  Reset_synchronizer/sync_rst_n_reg/CK (SDFFRQX1M)        0.00      99.80 r
+  library setup time                                     -0.39      99.41
+  data required time                                                99.41
+  --------------------------------------------------------------------------
+  data required time                                                99.41
+  data arrival time                                                 -0.43
+  --------------------------------------------------------------------------
+  slack (MET)                                                       98.98
+
+
+  Startpoint: RiscV/writeback_reg/AHB_en_rf_reg
+              (rising edge-triggered flip-flop clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[1][19]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: DFTCLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  RiscV/writeback_reg/AHB_en_rf_reg/CK (SDFFRQX2M)        0.00 #     0.00 r
+  RiscV/writeback_reg/AHB_en_rf_reg/Q (SDFFRQX2M)         0.37       0.37 r
+  RiscV/writeback_reg/AHB_en_rf (Write_back_register_test_1)
+                                                          0.00       0.37 r
+  RiscV/U43/Y (BUFX2M)                                    0.65       1.02 r
+  RiscV/register_file/AHB_en_rf (Reg_file_test_1)         0.00       1.02 r
+  RiscV/register_file/U1443/Y (NAND3X2M)                  0.79       1.81 f
+  RiscV/register_file/U1433/Y (OAI21X2M)                  0.24       2.05 r
+  RiscV/register_file/U1164/Y (INVX2M)                    0.36       2.42 f
+  RiscV/register_file/U1826/Y (NAND2X2M)                  0.15       2.57 r
+  RiscV/register_file/U1825/Y (OAI221X1M)                 0.14       2.71 f
+  RiscV/register_file/Registers_reg[1][19]/D (SDFFNHX1M)
+                                                          0.00       2.71 f
+  data arrival time                                                  2.71
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[1][19]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.21     499.59
+  data required time                                               499.59
+  --------------------------------------------------------------------------
+  data required time                                               499.59
+  data arrival time                                                 -2.71
+  --------------------------------------------------------------------------
+  slack (MET)                                                      496.88
+
+
+  Startpoint: RiscV/writeback_reg/AHB_en_rf_reg
+              (rising edge-triggered flip-flop clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[1][18]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: DFTCLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  RiscV/writeback_reg/AHB_en_rf_reg/CK (SDFFRQX2M)        0.00 #     0.00 r
+  RiscV/writeback_reg/AHB_en_rf_reg/Q (SDFFRQX2M)         0.37       0.37 r
+  RiscV/writeback_reg/AHB_en_rf (Write_back_register_test_1)
+                                                          0.00       0.37 r
+  RiscV/U43/Y (BUFX2M)                                    0.65       1.02 r
+  RiscV/register_file/AHB_en_rf (Reg_file_test_1)         0.00       1.02 r
+  RiscV/register_file/U1443/Y (NAND3X2M)                  0.79       1.81 f
+  RiscV/register_file/U1433/Y (OAI21X2M)                  0.24       2.05 r
+  RiscV/register_file/U1164/Y (INVX2M)                    0.36       2.42 f
+  RiscV/register_file/U1824/Y (NAND2X2M)                  0.15       2.57 r
+  RiscV/register_file/U1823/Y (OAI221X1M)                 0.14       2.71 f
+  RiscV/register_file/Registers_reg[1][18]/D (SDFFNHX1M)
+                                                          0.00       2.71 f
+  data arrival time                                                  2.71
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[1][18]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.21     499.59
+  data required time                                               499.59
+  --------------------------------------------------------------------------
+  data required time                                               499.59
+  data arrival time                                                 -2.71
+  --------------------------------------------------------------------------
+  slack (MET)                                                      496.88
+
+
+  Startpoint: RiscV/writeback_reg/AHB_en_rf_reg
+              (rising edge-triggered flip-flop clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[1][17]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: DFTCLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  RiscV/writeback_reg/AHB_en_rf_reg/CK (SDFFRQX2M)        0.00 #     0.00 r
+  RiscV/writeback_reg/AHB_en_rf_reg/Q (SDFFRQX2M)         0.37       0.37 r
+  RiscV/writeback_reg/AHB_en_rf (Write_back_register_test_1)
+                                                          0.00       0.37 r
+  RiscV/U43/Y (BUFX2M)                                    0.65       1.02 r
+  RiscV/register_file/AHB_en_rf (Reg_file_test_1)         0.00       1.02 r
+  RiscV/register_file/U1443/Y (NAND3X2M)                  0.79       1.81 f
+  RiscV/register_file/U1433/Y (OAI21X2M)                  0.24       2.05 r
+  RiscV/register_file/U1164/Y (INVX2M)                    0.36       2.42 f
+  RiscV/register_file/U1822/Y (NAND2X2M)                  0.15       2.57 r
+  RiscV/register_file/U1821/Y (OAI221X1M)                 0.14       2.71 f
+  RiscV/register_file/Registers_reg[1][17]/D (SDFFNHX1M)
+                                                          0.00       2.71 f
+  data arrival time                                                  2.71
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[1][17]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.21     499.59
+  data required time                                               499.59
+  --------------------------------------------------------------------------
+  data required time                                               499.59
+  data arrival time                                                 -2.71
+  --------------------------------------------------------------------------
+  slack (MET)                                                      496.88
+
+
+  Startpoint: RiscV/writeback_reg/AHB_en_rf_reg
+              (rising edge-triggered flip-flop clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[1][16]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: DFTCLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  RiscV/writeback_reg/AHB_en_rf_reg/CK (SDFFRQX2M)        0.00 #     0.00 r
+  RiscV/writeback_reg/AHB_en_rf_reg/Q (SDFFRQX2M)         0.37       0.37 r
+  RiscV/writeback_reg/AHB_en_rf (Write_back_register_test_1)
+                                                          0.00       0.37 r
+  RiscV/U43/Y (BUFX2M)                                    0.65       1.02 r
+  RiscV/register_file/AHB_en_rf (Reg_file_test_1)         0.00       1.02 r
+  RiscV/register_file/U1443/Y (NAND3X2M)                  0.79       1.81 f
+  RiscV/register_file/U1433/Y (OAI21X2M)                  0.24       2.05 r
+  RiscV/register_file/U1164/Y (INVX2M)                    0.36       2.42 f
+  RiscV/register_file/U1820/Y (NAND2X2M)                  0.15       2.57 r
+  RiscV/register_file/U1819/Y (OAI221X1M)                 0.14       2.71 f
+  RiscV/register_file/Registers_reg[1][16]/D (SDFFNHX1M)
+                                                          0.00       2.71 f
+  data arrival time                                                  2.71
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[1][16]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.21     499.59
+  data required time                                               499.59
+  --------------------------------------------------------------------------
+  data required time                                               499.59
+  data arrival time                                                 -2.71
+  --------------------------------------------------------------------------
+  slack (MET)                                                      496.88
+
+
+  Startpoint: RiscV/writeback_reg/AHB_en_rf_reg
+              (rising edge-triggered flip-flop clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[1][15]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: DFTCLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  RiscV/writeback_reg/AHB_en_rf_reg/CK (SDFFRQX2M)        0.00 #     0.00 r
+  RiscV/writeback_reg/AHB_en_rf_reg/Q (SDFFRQX2M)         0.37       0.37 r
+  RiscV/writeback_reg/AHB_en_rf (Write_back_register_test_1)
+                                                          0.00       0.37 r
+  RiscV/U43/Y (BUFX2M)                                    0.65       1.02 r
+  RiscV/register_file/AHB_en_rf (Reg_file_test_1)         0.00       1.02 r
+  RiscV/register_file/U1443/Y (NAND3X2M)                  0.79       1.81 f
+  RiscV/register_file/U1433/Y (OAI21X2M)                  0.24       2.05 r
+  RiscV/register_file/U1164/Y (INVX2M)                    0.36       2.42 f
+  RiscV/register_file/U1818/Y (NAND2X2M)                  0.15       2.57 r
+  RiscV/register_file/U1817/Y (OAI221X1M)                 0.14       2.71 f
+  RiscV/register_file/Registers_reg[1][15]/D (SDFFNHX1M)
+                                                          0.00       2.71 f
+  data arrival time                                                  2.71
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[1][15]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.21     499.59
+  data required time                                               499.59
+  --------------------------------------------------------------------------
+  data required time                                               499.59
+  data arrival time                                                 -2.71
+  --------------------------------------------------------------------------
+  slack (MET)                                                      496.88
+
+
+  Startpoint: RiscV/writeback_reg/AHB_en_rf_reg
+              (rising edge-triggered flip-flop clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[1][14]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: DFTCLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  RiscV/writeback_reg/AHB_en_rf_reg/CK (SDFFRQX2M)        0.00 #     0.00 r
+  RiscV/writeback_reg/AHB_en_rf_reg/Q (SDFFRQX2M)         0.37       0.37 r
+  RiscV/writeback_reg/AHB_en_rf (Write_back_register_test_1)
+                                                          0.00       0.37 r
+  RiscV/U43/Y (BUFX2M)                                    0.65       1.02 r
+  RiscV/register_file/AHB_en_rf (Reg_file_test_1)         0.00       1.02 r
+  RiscV/register_file/U1443/Y (NAND3X2M)                  0.79       1.81 f
+  RiscV/register_file/U1433/Y (OAI21X2M)                  0.24       2.05 r
+  RiscV/register_file/U1164/Y (INVX2M)                    0.36       2.42 f
+  RiscV/register_file/U1816/Y (NAND2X2M)                  0.15       2.57 r
+  RiscV/register_file/U1815/Y (OAI221X1M)                 0.14       2.71 f
+  RiscV/register_file/Registers_reg[1][14]/D (SDFFNHX1M)
+                                                          0.00       2.71 f
+  data arrival time                                                  2.71
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[1][14]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.21     499.59
+  data required time                                               499.59
+  --------------------------------------------------------------------------
+  data required time                                               499.59
+  data arrival time                                                 -2.71
+  --------------------------------------------------------------------------
+  slack (MET)                                                      496.88
+
+
+  Startpoint: RiscV/writeback_reg/AHB_en_rf_reg
+              (rising edge-triggered flip-flop clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[1][13]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: DFTCLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  RiscV/writeback_reg/AHB_en_rf_reg/CK (SDFFRQX2M)        0.00 #     0.00 r
+  RiscV/writeback_reg/AHB_en_rf_reg/Q (SDFFRQX2M)         0.37       0.37 r
+  RiscV/writeback_reg/AHB_en_rf (Write_back_register_test_1)
+                                                          0.00       0.37 r
+  RiscV/U43/Y (BUFX2M)                                    0.65       1.02 r
+  RiscV/register_file/AHB_en_rf (Reg_file_test_1)         0.00       1.02 r
+  RiscV/register_file/U1443/Y (NAND3X2M)                  0.79       1.81 f
+  RiscV/register_file/U1433/Y (OAI21X2M)                  0.24       2.05 r
+  RiscV/register_file/U1164/Y (INVX2M)                    0.36       2.42 f
+  RiscV/register_file/U1814/Y (NAND2X2M)                  0.15       2.57 r
+  RiscV/register_file/U1813/Y (OAI221X1M)                 0.14       2.71 f
+  RiscV/register_file/Registers_reg[1][13]/D (SDFFNHX1M)
+                                                          0.00       2.71 f
+  data arrival time                                                  2.71
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[1][13]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.21     499.59
+  data required time                                               499.59
+  --------------------------------------------------------------------------
+  data required time                                               499.59
+  data arrival time                                                 -2.71
+  --------------------------------------------------------------------------
+  slack (MET)                                                      496.88
+
+
+  Startpoint: RiscV/writeback_reg/AHB_en_rf_reg
+              (rising edge-triggered flip-flop clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[1][12]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: DFTCLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  RiscV/writeback_reg/AHB_en_rf_reg/CK (SDFFRQX2M)        0.00 #     0.00 r
+  RiscV/writeback_reg/AHB_en_rf_reg/Q (SDFFRQX2M)         0.37       0.37 r
+  RiscV/writeback_reg/AHB_en_rf (Write_back_register_test_1)
+                                                          0.00       0.37 r
+  RiscV/U43/Y (BUFX2M)                                    0.65       1.02 r
+  RiscV/register_file/AHB_en_rf (Reg_file_test_1)         0.00       1.02 r
+  RiscV/register_file/U1443/Y (NAND3X2M)                  0.79       1.81 f
+  RiscV/register_file/U1433/Y (OAI21X2M)                  0.24       2.05 r
+  RiscV/register_file/U1164/Y (INVX2M)                    0.36       2.42 f
+  RiscV/register_file/U1812/Y (NAND2X2M)                  0.15       2.57 r
+  RiscV/register_file/U1811/Y (OAI221X1M)                 0.14       2.71 f
+  RiscV/register_file/Registers_reg[1][12]/D (SDFFNHX1M)
+                                                          0.00       2.71 f
+  data arrival time                                                  2.71
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[1][12]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.21     499.59
+  data required time                                               499.59
+  --------------------------------------------------------------------------
+  data required time                                               499.59
+  data arrival time                                                 -2.71
+  --------------------------------------------------------------------------
+  slack (MET)                                                      496.88
+
+
+  Startpoint: RiscV/writeback_reg/AHB_en_rf_reg
+              (rising edge-triggered flip-flop clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[1][11]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: DFTCLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  RiscV/writeback_reg/AHB_en_rf_reg/CK (SDFFRQX2M)        0.00 #     0.00 r
+  RiscV/writeback_reg/AHB_en_rf_reg/Q (SDFFRQX2M)         0.37       0.37 r
+  RiscV/writeback_reg/AHB_en_rf (Write_back_register_test_1)
+                                                          0.00       0.37 r
+  RiscV/U43/Y (BUFX2M)                                    0.65       1.02 r
+  RiscV/register_file/AHB_en_rf (Reg_file_test_1)         0.00       1.02 r
+  RiscV/register_file/U1443/Y (NAND3X2M)                  0.79       1.81 f
+  RiscV/register_file/U1433/Y (OAI21X2M)                  0.24       2.05 r
+  RiscV/register_file/U1164/Y (INVX2M)                    0.36       2.42 f
+  RiscV/register_file/U1810/Y (NAND2X2M)                  0.15       2.57 r
+  RiscV/register_file/U1809/Y (OAI221X1M)                 0.14       2.71 f
+  RiscV/register_file/Registers_reg[1][11]/D (SDFFNHX1M)
+                                                          0.00       2.71 f
+  data arrival time                                                  2.71
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[1][11]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.21     499.59
+  data required time                                               499.59
+  --------------------------------------------------------------------------
+  data required time                                               499.59
+  data arrival time                                                 -2.71
+  --------------------------------------------------------------------------
+  slack (MET)                                                      496.88
+
+
+  Startpoint: RiscV/writeback_reg/AHB_en_rf_reg
+              (rising edge-triggered flip-flop clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[1][10]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: DFTCLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  RiscV/writeback_reg/AHB_en_rf_reg/CK (SDFFRQX2M)        0.00 #     0.00 r
+  RiscV/writeback_reg/AHB_en_rf_reg/Q (SDFFRQX2M)         0.37       0.37 r
+  RiscV/writeback_reg/AHB_en_rf (Write_back_register_test_1)
+                                                          0.00       0.37 r
+  RiscV/U43/Y (BUFX2M)                                    0.65       1.02 r
+  RiscV/register_file/AHB_en_rf (Reg_file_test_1)         0.00       1.02 r
+  RiscV/register_file/U1443/Y (NAND3X2M)                  0.79       1.81 f
+  RiscV/register_file/U1433/Y (OAI21X2M)                  0.24       2.05 r
+  RiscV/register_file/U1164/Y (INVX2M)                    0.36       2.42 f
+  RiscV/register_file/U1808/Y (NAND2X2M)                  0.15       2.57 r
+  RiscV/register_file/U1807/Y (OAI221X1M)                 0.14       2.71 f
+  RiscV/register_file/Registers_reg[1][10]/D (SDFFNHX1M)
+                                                          0.00       2.71 f
+  data arrival time                                                  2.71
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[1][10]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.21     499.59
+  data required time                                               499.59
+  --------------------------------------------------------------------------
+  data required time                                               499.59
+  data arrival time                                                 -2.71
+  --------------------------------------------------------------------------
+  slack (MET)                                                      496.88
+
+
+  Startpoint: RiscV/writeback_reg/AHB_en_rf_reg
+              (rising edge-triggered flip-flop clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[1][9]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: DFTCLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  RiscV/writeback_reg/AHB_en_rf_reg/CK (SDFFRQX2M)        0.00 #     0.00 r
+  RiscV/writeback_reg/AHB_en_rf_reg/Q (SDFFRQX2M)         0.37       0.37 r
+  RiscV/writeback_reg/AHB_en_rf (Write_back_register_test_1)
+                                                          0.00       0.37 r
+  RiscV/U43/Y (BUFX2M)                                    0.65       1.02 r
+  RiscV/register_file/AHB_en_rf (Reg_file_test_1)         0.00       1.02 r
+  RiscV/register_file/U1443/Y (NAND3X2M)                  0.79       1.81 f
+  RiscV/register_file/U1433/Y (OAI21X2M)                  0.24       2.05 r
+  RiscV/register_file/U1164/Y (INVX2M)                    0.36       2.42 f
+  RiscV/register_file/U1806/Y (NAND2X2M)                  0.15       2.57 r
+  RiscV/register_file/U1805/Y (OAI221X1M)                 0.14       2.71 f
+  RiscV/register_file/Registers_reg[1][9]/D (SDFFNHX1M)
+                                                          0.00       2.71 f
+  data arrival time                                                  2.71
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[1][9]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.21     499.59
+  data required time                                               499.59
+  --------------------------------------------------------------------------
+  data required time                                               499.59
+  data arrival time                                                 -2.71
+  --------------------------------------------------------------------------
+  slack (MET)                                                      496.88
+
+
+  Startpoint: RiscV/writeback_reg/AHB_en_rf_reg
+              (rising edge-triggered flip-flop clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[1][8]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: DFTCLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  RiscV/writeback_reg/AHB_en_rf_reg/CK (SDFFRQX2M)        0.00 #     0.00 r
+  RiscV/writeback_reg/AHB_en_rf_reg/Q (SDFFRQX2M)         0.37       0.37 r
+  RiscV/writeback_reg/AHB_en_rf (Write_back_register_test_1)
+                                                          0.00       0.37 r
+  RiscV/U43/Y (BUFX2M)                                    0.65       1.02 r
+  RiscV/register_file/AHB_en_rf (Reg_file_test_1)         0.00       1.02 r
+  RiscV/register_file/U1443/Y (NAND3X2M)                  0.79       1.81 f
+  RiscV/register_file/U1433/Y (OAI21X2M)                  0.24       2.05 r
+  RiscV/register_file/U1164/Y (INVX2M)                    0.36       2.42 f
+  RiscV/register_file/U1804/Y (NAND2X2M)                  0.15       2.57 r
+  RiscV/register_file/U1803/Y (OAI221X1M)                 0.14       2.71 f
+  RiscV/register_file/Registers_reg[1][8]/D (SDFFNHX1M)
+                                                          0.00       2.71 f
+  data arrival time                                                  2.71
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[1][8]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.21     499.59
+  data required time                                               499.59
+  --------------------------------------------------------------------------
+  data required time                                               499.59
+  data arrival time                                                 -2.71
+  --------------------------------------------------------------------------
+  slack (MET)                                                      496.88
+
+
+  Startpoint: RiscV/writeback_reg/AHB_en_rf_reg
+              (rising edge-triggered flip-flop clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[1][7]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: DFTCLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  RiscV/writeback_reg/AHB_en_rf_reg/CK (SDFFRQX2M)        0.00 #     0.00 r
+  RiscV/writeback_reg/AHB_en_rf_reg/Q (SDFFRQX2M)         0.37       0.37 r
+  RiscV/writeback_reg/AHB_en_rf (Write_back_register_test_1)
+                                                          0.00       0.37 r
+  RiscV/U43/Y (BUFX2M)                                    0.65       1.02 r
+  RiscV/register_file/AHB_en_rf (Reg_file_test_1)         0.00       1.02 r
+  RiscV/register_file/U1443/Y (NAND3X2M)                  0.79       1.81 f
+  RiscV/register_file/U1433/Y (OAI21X2M)                  0.24       2.05 r
+  RiscV/register_file/U1164/Y (INVX2M)                    0.36       2.42 f
+  RiscV/register_file/U1802/Y (NAND2X2M)                  0.15       2.57 r
+  RiscV/register_file/U1801/Y (OAI221X1M)                 0.14       2.71 f
+  RiscV/register_file/Registers_reg[1][7]/D (SDFFNHX1M)
+                                                          0.00       2.71 f
+  data arrival time                                                  2.71
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[1][7]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.21     499.59
+  data required time                                               499.59
+  --------------------------------------------------------------------------
+  data required time                                               499.59
+  data arrival time                                                 -2.71
+  --------------------------------------------------------------------------
+  slack (MET)                                                      496.88
+
+
+  Startpoint: RiscV/writeback_reg/AHB_en_rf_reg
+              (rising edge-triggered flip-flop clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[1][6]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: DFTCLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  RiscV/writeback_reg/AHB_en_rf_reg/CK (SDFFRQX2M)        0.00 #     0.00 r
+  RiscV/writeback_reg/AHB_en_rf_reg/Q (SDFFRQX2M)         0.37       0.37 r
+  RiscV/writeback_reg/AHB_en_rf (Write_back_register_test_1)
+                                                          0.00       0.37 r
+  RiscV/U43/Y (BUFX2M)                                    0.65       1.02 r
+  RiscV/register_file/AHB_en_rf (Reg_file_test_1)         0.00       1.02 r
+  RiscV/register_file/U1443/Y (NAND3X2M)                  0.79       1.81 f
+  RiscV/register_file/U1433/Y (OAI21X2M)                  0.24       2.05 r
+  RiscV/register_file/U1164/Y (INVX2M)                    0.36       2.42 f
+  RiscV/register_file/U1800/Y (NAND2X2M)                  0.15       2.57 r
+  RiscV/register_file/U1799/Y (OAI221X1M)                 0.14       2.71 f
+  RiscV/register_file/Registers_reg[1][6]/D (SDFFNHX1M)
+                                                          0.00       2.71 f
+  data arrival time                                                  2.71
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[1][6]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.21     499.59
+  data required time                                               499.59
+  --------------------------------------------------------------------------
+  data required time                                               499.59
+  data arrival time                                                 -2.71
+  --------------------------------------------------------------------------
+  slack (MET)                                                      496.88
+
+
+  Startpoint: RiscV/writeback_reg/AHB_en_rf_reg
+              (rising edge-triggered flip-flop clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[1][5]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: DFTCLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  RiscV/writeback_reg/AHB_en_rf_reg/CK (SDFFRQX2M)        0.00 #     0.00 r
+  RiscV/writeback_reg/AHB_en_rf_reg/Q (SDFFRQX2M)         0.37       0.37 r
+  RiscV/writeback_reg/AHB_en_rf (Write_back_register_test_1)
+                                                          0.00       0.37 r
+  RiscV/U43/Y (BUFX2M)                                    0.65       1.02 r
+  RiscV/register_file/AHB_en_rf (Reg_file_test_1)         0.00       1.02 r
+  RiscV/register_file/U1443/Y (NAND3X2M)                  0.79       1.81 f
+  RiscV/register_file/U1433/Y (OAI21X2M)                  0.24       2.05 r
+  RiscV/register_file/U1164/Y (INVX2M)                    0.36       2.42 f
+  RiscV/register_file/U1798/Y (NAND2X2M)                  0.15       2.57 r
+  RiscV/register_file/U1797/Y (OAI221X1M)                 0.14       2.71 f
+  RiscV/register_file/Registers_reg[1][5]/D (SDFFNHX1M)
+                                                          0.00       2.71 f
+  data arrival time                                                  2.71
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[1][5]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.21     499.59
+  data required time                                               499.59
+  --------------------------------------------------------------------------
+  data required time                                               499.59
+  data arrival time                                                 -2.71
+  --------------------------------------------------------------------------
+  slack (MET)                                                      496.88
+
+
+  Startpoint: RiscV/writeback_reg/AHB_en_rf_reg
+              (rising edge-triggered flip-flop clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[1][4]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: DFTCLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  RiscV/writeback_reg/AHB_en_rf_reg/CK (SDFFRQX2M)        0.00 #     0.00 r
+  RiscV/writeback_reg/AHB_en_rf_reg/Q (SDFFRQX2M)         0.37       0.37 r
+  RiscV/writeback_reg/AHB_en_rf (Write_back_register_test_1)
+                                                          0.00       0.37 r
+  RiscV/U43/Y (BUFX2M)                                    0.65       1.02 r
+  RiscV/register_file/AHB_en_rf (Reg_file_test_1)         0.00       1.02 r
+  RiscV/register_file/U1443/Y (NAND3X2M)                  0.79       1.81 f
+  RiscV/register_file/U1433/Y (OAI21X2M)                  0.24       2.05 r
+  RiscV/register_file/U1164/Y (INVX2M)                    0.36       2.42 f
+  RiscV/register_file/U1796/Y (NAND2X2M)                  0.15       2.57 r
+  RiscV/register_file/U1795/Y (OAI221X1M)                 0.14       2.71 f
+  RiscV/register_file/Registers_reg[1][4]/D (SDFFNHX1M)
+                                                          0.00       2.71 f
+  data arrival time                                                  2.71
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[1][4]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.21     499.59
+  data required time                                               499.59
+  --------------------------------------------------------------------------
+  data required time                                               499.59
+  data arrival time                                                 -2.71
+  --------------------------------------------------------------------------
+  slack (MET)                                                      496.88
+
+
+  Startpoint: RiscV/writeback_reg/AHB_en_rf_reg
+              (rising edge-triggered flip-flop clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[1][3]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: DFTCLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  RiscV/writeback_reg/AHB_en_rf_reg/CK (SDFFRQX2M)        0.00 #     0.00 r
+  RiscV/writeback_reg/AHB_en_rf_reg/Q (SDFFRQX2M)         0.37       0.37 r
+  RiscV/writeback_reg/AHB_en_rf (Write_back_register_test_1)
+                                                          0.00       0.37 r
+  RiscV/U43/Y (BUFX2M)                                    0.65       1.02 r
+  RiscV/register_file/AHB_en_rf (Reg_file_test_1)         0.00       1.02 r
+  RiscV/register_file/U1443/Y (NAND3X2M)                  0.79       1.81 f
+  RiscV/register_file/U1433/Y (OAI21X2M)                  0.24       2.05 r
+  RiscV/register_file/U1164/Y (INVX2M)                    0.36       2.42 f
+  RiscV/register_file/U1794/Y (NAND2X2M)                  0.15       2.57 r
+  RiscV/register_file/U1793/Y (OAI221X1M)                 0.14       2.71 f
+  RiscV/register_file/Registers_reg[1][3]/D (SDFFNHX1M)
+                                                          0.00       2.71 f
+  data arrival time                                                  2.71
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[1][3]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.21     499.59
+  data required time                                               499.59
+  --------------------------------------------------------------------------
+  data required time                                               499.59
+  data arrival time                                                 -2.71
+  --------------------------------------------------------------------------
+  slack (MET)                                                      496.88
+
+
+  Startpoint: RiscV/writeback_reg/AHB_en_rf_reg
+              (rising edge-triggered flip-flop clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[1][2]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: DFTCLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  RiscV/writeback_reg/AHB_en_rf_reg/CK (SDFFRQX2M)        0.00 #     0.00 r
+  RiscV/writeback_reg/AHB_en_rf_reg/Q (SDFFRQX2M)         0.37       0.37 r
+  RiscV/writeback_reg/AHB_en_rf (Write_back_register_test_1)
+                                                          0.00       0.37 r
+  RiscV/U43/Y (BUFX2M)                                    0.65       1.02 r
+  RiscV/register_file/AHB_en_rf (Reg_file_test_1)         0.00       1.02 r
+  RiscV/register_file/U1443/Y (NAND3X2M)                  0.79       1.81 f
+  RiscV/register_file/U1433/Y (OAI21X2M)                  0.24       2.05 r
+  RiscV/register_file/U1164/Y (INVX2M)                    0.36       2.42 f
+  RiscV/register_file/U1792/Y (NAND2X2M)                  0.15       2.57 r
+  RiscV/register_file/U1791/Y (OAI221X1M)                 0.14       2.71 f
+  RiscV/register_file/Registers_reg[1][2]/D (SDFFNHX1M)
+                                                          0.00       2.71 f
+  data arrival time                                                  2.71
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[1][2]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.21     499.59
+  data required time                                               499.59
+  --------------------------------------------------------------------------
+  data required time                                               499.59
+  data arrival time                                                 -2.71
+  --------------------------------------------------------------------------
+  slack (MET)                                                      496.88
+
+
+  Startpoint: RiscV/writeback_reg/AHB_en_rf_reg
+              (rising edge-triggered flip-flop clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[1][1]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: DFTCLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  RiscV/writeback_reg/AHB_en_rf_reg/CK (SDFFRQX2M)        0.00 #     0.00 r
+  RiscV/writeback_reg/AHB_en_rf_reg/Q (SDFFRQX2M)         0.37       0.37 r
+  RiscV/writeback_reg/AHB_en_rf (Write_back_register_test_1)
+                                                          0.00       0.37 r
+  RiscV/U43/Y (BUFX2M)                                    0.65       1.02 r
+  RiscV/register_file/AHB_en_rf (Reg_file_test_1)         0.00       1.02 r
+  RiscV/register_file/U1443/Y (NAND3X2M)                  0.79       1.81 f
+  RiscV/register_file/U1433/Y (OAI21X2M)                  0.24       2.05 r
+  RiscV/register_file/U1164/Y (INVX2M)                    0.36       2.42 f
+  RiscV/register_file/U1790/Y (NAND2X2M)                  0.15       2.57 r
+  RiscV/register_file/U1789/Y (OAI221X1M)                 0.14       2.71 f
+  RiscV/register_file/Registers_reg[1][1]/D (SDFFNHX1M)
+                                                          0.00       2.71 f
+  data arrival time                                                  2.71
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[1][1]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.21     499.59
+  data required time                                               499.59
+  --------------------------------------------------------------------------
+  data required time                                               499.59
+  data arrival time                                                 -2.71
+  --------------------------------------------------------------------------
+  slack (MET)                                                      496.88
+
+
+  Startpoint: RiscV/writeback_reg/AHB_en_rf_reg
+              (rising edge-triggered flip-flop clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[1][0]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: DFTCLK
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  RiscV/writeback_reg/AHB_en_rf_reg/CK (SDFFRQX2M)        0.00 #     0.00 r
+  RiscV/writeback_reg/AHB_en_rf_reg/Q (SDFFRQX2M)         0.37       0.37 r
+  RiscV/writeback_reg/AHB_en_rf (Write_back_register_test_1)
+                                                          0.00       0.37 r
+  RiscV/U43/Y (BUFX2M)                                    0.65       1.02 r
+  RiscV/register_file/AHB_en_rf (Reg_file_test_1)         0.00       1.02 r
+  RiscV/register_file/U1443/Y (NAND3X2M)                  0.79       1.81 f
+  RiscV/register_file/U1433/Y (OAI21X2M)                  0.24       2.05 r
+  RiscV/register_file/U1164/Y (INVX2M)                    0.36       2.42 f
+  RiscV/register_file/U1788/Y (NAND2X2M)                  0.15       2.57 r
+  RiscV/register_file/U1787/Y (OAI221X1M)                 0.14       2.71 f
+  RiscV/register_file/Registers_reg[1][0]/D (SDFFNHX1M)
+                                                          0.00       2.71 f
+  data arrival time                                                  2.71
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[1][0]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.21     499.59
+  data required time                                               499.59
+  --------------------------------------------------------------------------
+  data required time                                               499.59
+  data arrival time                                                 -2.71
+  --------------------------------------------------------------------------
+  slack (MET)                                                      496.88
+
+
+  Startpoint: arbiter_WR (input port clocked by CLK)
+  Endpoint: PRDATA_B[29]
+            (output port clocked by CLK)
+  Path Group: INOUT
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                   20.00      20.00 r
+  arbiter_WR (in)                                         0.01      20.01 r
+  U2/Y (BUFX2M)                                           0.19      20.20 r
+  AHB_Multiplexer_block/arbiter_WR (Mux_test_1)           0.00      20.20 r
+  AHB_Multiplexer_block/U239/Y (INVX2M)                   0.06      20.25 f
+  AHB_Multiplexer_block/U383/Y (AOI32X1M)                 0.19      20.45 r
+  AHB_Multiplexer_block/HREADY_B (Mux_test_1)             0.00      20.45 r
+  AHB_Master_B_Interface_block/HREADY (AHB_lite_master_test_1)
+                                                          0.00      20.45 r
+  AHB_Master_B_Interface_block/U145/Y (CLKBUFX8M)         0.93      21.38 r
+  AHB_Master_B_Interface_block/U926/Y (CLKINVX1M)         0.19      21.57 f
+  AHB_Master_B_Interface_block/U122/Y (BUFX2M)            0.20      21.77 f
+  AHB_Master_B_Interface_block/U119/Y (BUFX2M)            0.32      22.09 f
+  AHB_Master_B_Interface_block/U920/Y (NOR2BX1M)          0.15      22.24 r
+  AHB_Master_B_Interface_block/U13/Y (INVXLM)             0.16      22.41 f
+  AHB_Master_B_Interface_block/U14/Y (INVX8M)             0.75      23.16 r
+  AHB_Master_B_Interface_block/PRDATA[29] (AHB_lite_master_test_1)
+                                                          0.00      23.16 r
+  PRDATA_B[29] (out)                                      0.00      23.16 r
+  data arrival time                                                 23.16
+
+  clock CLK (rise edge)                                 100.00     100.00
+  clock network delay (ideal)                             0.00     100.00
+  clock uncertainty                                      -0.20      99.80
+  output external delay                                 -20.00      79.80
+  data required time                                                79.80
+  --------------------------------------------------------------------------
+  data required time                                                79.80
+  data arrival time                                                -23.16
+  --------------------------------------------------------------------------
+  slack (MET)                                                       56.64
+
+
+  Startpoint: arbiter_WR (input port clocked by CLK)
+  Endpoint: PRDATA_B[28]
+            (output port clocked by CLK)
+  Path Group: INOUT
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                   20.00      20.00 r
+  arbiter_WR (in)                                         0.01      20.01 r
+  U2/Y (BUFX2M)                                           0.19      20.20 r
+  AHB_Multiplexer_block/arbiter_WR (Mux_test_1)           0.00      20.20 r
+  AHB_Multiplexer_block/U239/Y (INVX2M)                   0.06      20.25 f
+  AHB_Multiplexer_block/U383/Y (AOI32X1M)                 0.19      20.45 r
+  AHB_Multiplexer_block/HREADY_B (Mux_test_1)             0.00      20.45 r
+  AHB_Master_B_Interface_block/HREADY (AHB_lite_master_test_1)
+                                                          0.00      20.45 r
+  AHB_Master_B_Interface_block/U145/Y (CLKBUFX8M)         0.93      21.38 r
+  AHB_Master_B_Interface_block/U926/Y (CLKINVX1M)         0.19      21.57 f
+  AHB_Master_B_Interface_block/U122/Y (BUFX2M)            0.20      21.77 f
+  AHB_Master_B_Interface_block/U119/Y (BUFX2M)            0.32      22.09 f
+  AHB_Master_B_Interface_block/U921/Y (NOR2BX1M)          0.15      22.24 r
+  AHB_Master_B_Interface_block/U15/Y (INVXLM)             0.16      22.41 f
+  AHB_Master_B_Interface_block/U16/Y (INVX8M)             0.75      23.16 r
+  AHB_Master_B_Interface_block/PRDATA[28] (AHB_lite_master_test_1)
+                                                          0.00      23.16 r
+  PRDATA_B[28] (out)                                      0.00      23.16 r
+  data arrival time                                                 23.16
+
+  clock CLK (rise edge)                                 100.00     100.00
+  clock network delay (ideal)                             0.00     100.00
+  clock uncertainty                                      -0.20      99.80
+  output external delay                                 -20.00      79.80
+  data required time                                                79.80
+  --------------------------------------------------------------------------
+  data required time                                                79.80
+  data arrival time                                                -23.16
+  --------------------------------------------------------------------------
+  slack (MET)                                                       56.64
+
+
+  Startpoint: arbiter_WR (input port clocked by CLK)
+  Endpoint: PRDATA_B[27]
+            (output port clocked by CLK)
+  Path Group: INOUT
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                   20.00      20.00 r
+  arbiter_WR (in)                                         0.01      20.01 r
+  U2/Y (BUFX2M)                                           0.19      20.20 r
+  AHB_Multiplexer_block/arbiter_WR (Mux_test_1)           0.00      20.20 r
+  AHB_Multiplexer_block/U239/Y (INVX2M)                   0.06      20.25 f
+  AHB_Multiplexer_block/U383/Y (AOI32X1M)                 0.19      20.45 r
+  AHB_Multiplexer_block/HREADY_B (Mux_test_1)             0.00      20.45 r
+  AHB_Master_B_Interface_block/HREADY (AHB_lite_master_test_1)
+                                                          0.00      20.45 r
+  AHB_Master_B_Interface_block/U145/Y (CLKBUFX8M)         0.93      21.38 r
+  AHB_Master_B_Interface_block/U926/Y (CLKINVX1M)         0.19      21.57 f
+  AHB_Master_B_Interface_block/U122/Y (BUFX2M)            0.20      21.77 f
+  AHB_Master_B_Interface_block/U119/Y (BUFX2M)            0.32      22.09 f
+  AHB_Master_B_Interface_block/U922/Y (NOR2BX1M)          0.15      22.24 r
+  AHB_Master_B_Interface_block/U17/Y (INVXLM)             0.16      22.41 f
+  AHB_Master_B_Interface_block/U18/Y (INVX8M)             0.75      23.16 r
+  AHB_Master_B_Interface_block/PRDATA[27] (AHB_lite_master_test_1)
+                                                          0.00      23.16 r
+  PRDATA_B[27] (out)                                      0.00      23.16 r
+  data arrival time                                                 23.16
+
+  clock CLK (rise edge)                                 100.00     100.00
+  clock network delay (ideal)                             0.00     100.00
+  clock uncertainty                                      -0.20      99.80
+  output external delay                                 -20.00      79.80
+  data required time                                                79.80
+  --------------------------------------------------------------------------
+  data required time                                                79.80
+  data arrival time                                                -23.16
+  --------------------------------------------------------------------------
+  slack (MET)                                                       56.64
+
+
+  Startpoint: arbiter_WR (input port clocked by CLK)
+  Endpoint: PRDATA_B[19]
+            (output port clocked by CLK)
+  Path Group: INOUT
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                   20.00      20.00 r
+  arbiter_WR (in)                                         0.01      20.01 r
+  U2/Y (BUFX2M)                                           0.19      20.20 r
+  AHB_Multiplexer_block/arbiter_WR (Mux_test_1)           0.00      20.20 r
+  AHB_Multiplexer_block/U239/Y (INVX2M)                   0.06      20.25 f
+  AHB_Multiplexer_block/U383/Y (AOI32X1M)                 0.19      20.45 r
+  AHB_Multiplexer_block/HREADY_B (Mux_test_1)             0.00      20.45 r
+  AHB_Master_B_Interface_block/HREADY (AHB_lite_master_test_1)
+                                                          0.00      20.45 r
+  AHB_Master_B_Interface_block/U145/Y (CLKBUFX8M)         0.93      21.38 r
+  AHB_Master_B_Interface_block/U926/Y (CLKINVX1M)         0.19      21.57 f
+  AHB_Master_B_Interface_block/U122/Y (BUFX2M)            0.20      21.77 f
+  AHB_Master_B_Interface_block/U119/Y (BUFX2M)            0.32      22.09 f
+  AHB_Master_B_Interface_block/U923/Y (NOR2BX1M)          0.15      22.24 r
+  AHB_Master_B_Interface_block/U19/Y (INVXLM)             0.16      22.41 f
+  AHB_Master_B_Interface_block/U20/Y (INVX8M)             0.75      23.16 r
+  AHB_Master_B_Interface_block/PRDATA[19] (AHB_lite_master_test_1)
+                                                          0.00      23.16 r
+  PRDATA_B[19] (out)                                      0.00      23.16 r
+  data arrival time                                                 23.16
+
+  clock CLK (rise edge)                                 100.00     100.00
+  clock network delay (ideal)                             0.00     100.00
+  clock uncertainty                                      -0.20      99.80
+  output external delay                                 -20.00      79.80
+  data required time                                                79.80
+  --------------------------------------------------------------------------
+  data required time                                                79.80
+  data arrival time                                                -23.16
+  --------------------------------------------------------------------------
+  slack (MET)                                                       56.64
+
+
+  Startpoint: arbiter_WR (input port clocked by CLK)
+  Endpoint: PRDATA_B[18]
+            (output port clocked by CLK)
+  Path Group: INOUT
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                   20.00      20.00 r
+  arbiter_WR (in)                                         0.01      20.01 r
+  U2/Y (BUFX2M)                                           0.19      20.20 r
+  AHB_Multiplexer_block/arbiter_WR (Mux_test_1)           0.00      20.20 r
+  AHB_Multiplexer_block/U239/Y (INVX2M)                   0.06      20.25 f
+  AHB_Multiplexer_block/U383/Y (AOI32X1M)                 0.19      20.45 r
+  AHB_Multiplexer_block/HREADY_B (Mux_test_1)             0.00      20.45 r
+  AHB_Master_B_Interface_block/HREADY (AHB_lite_master_test_1)
+                                                          0.00      20.45 r
+  AHB_Master_B_Interface_block/U145/Y (CLKBUFX8M)         0.93      21.38 r
+  AHB_Master_B_Interface_block/U926/Y (CLKINVX1M)         0.19      21.57 f
+  AHB_Master_B_Interface_block/U122/Y (BUFX2M)            0.20      21.77 f
+  AHB_Master_B_Interface_block/U119/Y (BUFX2M)            0.32      22.09 f
+  AHB_Master_B_Interface_block/U924/Y (NOR2BX1M)          0.15      22.24 r
+  AHB_Master_B_Interface_block/U21/Y (INVXLM)             0.16      22.41 f
+  AHB_Master_B_Interface_block/U22/Y (INVX8M)             0.75      23.16 r
+  AHB_Master_B_Interface_block/PRDATA[18] (AHB_lite_master_test_1)
+                                                          0.00      23.16 r
+  PRDATA_B[18] (out)                                      0.00      23.16 r
+  data arrival time                                                 23.16
+
+  clock CLK (rise edge)                                 100.00     100.00
+  clock network delay (ideal)                             0.00     100.00
+  clock uncertainty                                      -0.20      99.80
+  output external delay                                 -20.00      79.80
+  data required time                                                79.80
+  --------------------------------------------------------------------------
+  data required time                                                79.80
+  data arrival time                                                -23.16
+  --------------------------------------------------------------------------
+  slack (MET)                                                       56.64
+
+
+  Startpoint: arbiter_WR (input port clocked by CLK)
+  Endpoint: PRDATA_B[17]
+            (output port clocked by CLK)
+  Path Group: INOUT
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                   20.00      20.00 r
+  arbiter_WR (in)                                         0.01      20.01 r
+  U2/Y (BUFX2M)                                           0.19      20.20 r
+  AHB_Multiplexer_block/arbiter_WR (Mux_test_1)           0.00      20.20 r
+  AHB_Multiplexer_block/U239/Y (INVX2M)                   0.06      20.25 f
+  AHB_Multiplexer_block/U383/Y (AOI32X1M)                 0.19      20.45 r
+  AHB_Multiplexer_block/HREADY_B (Mux_test_1)             0.00      20.45 r
+  AHB_Master_B_Interface_block/HREADY (AHB_lite_master_test_1)
+                                                          0.00      20.45 r
+  AHB_Master_B_Interface_block/U145/Y (CLKBUFX8M)         0.93      21.38 r
+  AHB_Master_B_Interface_block/U926/Y (CLKINVX1M)         0.19      21.57 f
+  AHB_Master_B_Interface_block/U122/Y (BUFX2M)            0.20      21.77 f
+  AHB_Master_B_Interface_block/U119/Y (BUFX2M)            0.32      22.09 f
+  AHB_Master_B_Interface_block/U925/Y (NOR2BX1M)          0.15      22.24 r
+  AHB_Master_B_Interface_block/U23/Y (INVXLM)             0.16      22.41 f
+  AHB_Master_B_Interface_block/U24/Y (INVX8M)             0.75      23.16 r
+  AHB_Master_B_Interface_block/PRDATA[17] (AHB_lite_master_test_1)
+                                                          0.00      23.16 r
+  PRDATA_B[17] (out)                                      0.00      23.16 r
+  data arrival time                                                 23.16
+
+  clock CLK (rise edge)                                 100.00     100.00
+  clock network delay (ideal)                             0.00     100.00
+  clock uncertainty                                      -0.20      99.80
+  output external delay                                 -20.00      79.80
+  data required time                                                79.80
+  --------------------------------------------------------------------------
+  data required time                                                79.80
+  data arrival time                                                -23.16
+  --------------------------------------------------------------------------
+  slack (MET)                                                       56.64
+
+
+  Startpoint: arbiter_WR (input port clocked by CLK)
+  Endpoint: PRDATA_B[30]
+            (output port clocked by CLK)
+  Path Group: INOUT
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                   20.00      20.00 r
+  arbiter_WR (in)                                         0.01      20.01 r
+  U2/Y (BUFX2M)                                           0.19      20.20 r
+  AHB_Multiplexer_block/arbiter_WR (Mux_test_1)           0.00      20.20 r
+  AHB_Multiplexer_block/U239/Y (INVX2M)                   0.06      20.25 f
+  AHB_Multiplexer_block/U383/Y (AOI32X1M)                 0.19      20.45 r
+  AHB_Multiplexer_block/HREADY_B (Mux_test_1)             0.00      20.45 r
+  AHB_Master_B_Interface_block/HREADY (AHB_lite_master_test_1)
+                                                          0.00      20.45 r
+  AHB_Master_B_Interface_block/U145/Y (CLKBUFX8M)         0.93      21.38 r
+  AHB_Master_B_Interface_block/U926/Y (CLKINVX1M)         0.19      21.57 f
+  AHB_Master_B_Interface_block/U122/Y (BUFX2M)            0.20      21.77 f
+  AHB_Master_B_Interface_block/U3/Y (BUFX2M)              0.30      22.07 f
+  AHB_Master_B_Interface_block/U919/Y (NOR2BX1M)          0.15      22.22 r
+  AHB_Master_B_Interface_block/U11/Y (INVXLM)             0.16      22.38 f
+  AHB_Master_B_Interface_block/U12/Y (INVX8M)             0.75      23.13 r
+  AHB_Master_B_Interface_block/PRDATA[30] (AHB_lite_master_test_1)
+                                                          0.00      23.13 r
+  PRDATA_B[30] (out)                                      0.00      23.13 r
+  data arrival time                                                 23.13
+
+  clock CLK (rise edge)                                 100.00     100.00
+  clock network delay (ideal)                             0.00     100.00
+  clock uncertainty                                      -0.20      99.80
+  output external delay                                 -20.00      79.80
+  data required time                                                79.80
+  --------------------------------------------------------------------------
+  data required time                                                79.80
+  data arrival time                                                -23.13
+  --------------------------------------------------------------------------
+  slack (MET)                                                       56.67
+
+
+  Startpoint: arbiter_WR (input port clocked by CLK)
+  Endpoint: PRDATA_B[23]
+            (output port clocked by CLK)
+  Path Group: INOUT
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                   20.00      20.00 r
+  arbiter_WR (in)                                         0.01      20.01 r
+  U2/Y (BUFX2M)                                           0.19      20.20 r
+  AHB_Multiplexer_block/arbiter_WR (Mux_test_1)           0.00      20.20 r
+  AHB_Multiplexer_block/U239/Y (INVX2M)                   0.06      20.25 f
+  AHB_Multiplexer_block/U383/Y (AOI32X1M)                 0.19      20.45 r
+  AHB_Multiplexer_block/HREADY_B (Mux_test_1)             0.00      20.45 r
+  AHB_Master_B_Interface_block/HREADY (AHB_lite_master_test_1)
+                                                          0.00      20.45 r
+  AHB_Master_B_Interface_block/U145/Y (CLKBUFX8M)         0.93      21.38 r
+  AHB_Master_B_Interface_block/U926/Y (CLKINVX1M)         0.19      21.57 f
+  AHB_Master_B_Interface_block/U122/Y (BUFX2M)            0.20      21.77 f
+  AHB_Master_B_Interface_block/U119/Y (BUFX2M)            0.32      22.09 f
+  AHB_Master_B_Interface_block/U44/Y (NOR2BX2M)           0.17      22.26 r
+  AHB_Master_B_Interface_block/U43/Y (CLKBUFX8M)          0.87      23.12 r
+  AHB_Master_B_Interface_block/PRDATA[23] (AHB_lite_master_test_1)
+                                                          0.00      23.12 r
+  PRDATA_B[23] (out)                                      0.00      23.12 r
+  data arrival time                                                 23.12
+
+  clock CLK (rise edge)                                 100.00     100.00
+  clock network delay (ideal)                             0.00     100.00
+  clock uncertainty                                      -0.20      99.80
+  output external delay                                 -20.00      79.80
+  data required time                                                79.80
+  --------------------------------------------------------------------------
+  data required time                                                79.80
+  data arrival time                                                -23.12
+  --------------------------------------------------------------------------
+  slack (MET)                                                       56.68
+
+
+  Startpoint: arbiter_WR (input port clocked by CLK)
+  Endpoint: PRDATA_B[22]
+            (output port clocked by CLK)
+  Path Group: INOUT
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                   20.00      20.00 r
+  arbiter_WR (in)                                         0.01      20.01 r
+  U2/Y (BUFX2M)                                           0.19      20.20 r
+  AHB_Multiplexer_block/arbiter_WR (Mux_test_1)           0.00      20.20 r
+  AHB_Multiplexer_block/U239/Y (INVX2M)                   0.06      20.25 f
+  AHB_Multiplexer_block/U383/Y (AOI32X1M)                 0.19      20.45 r
+  AHB_Multiplexer_block/HREADY_B (Mux_test_1)             0.00      20.45 r
+  AHB_Master_B_Interface_block/HREADY (AHB_lite_master_test_1)
+                                                          0.00      20.45 r
+  AHB_Master_B_Interface_block/U145/Y (CLKBUFX8M)         0.93      21.38 r
+  AHB_Master_B_Interface_block/U926/Y (CLKINVX1M)         0.19      21.57 f
+  AHB_Master_B_Interface_block/U122/Y (BUFX2M)            0.20      21.77 f
+  AHB_Master_B_Interface_block/U119/Y (BUFX2M)            0.32      22.09 f
+  AHB_Master_B_Interface_block/U50/Y (NOR2BX2M)           0.17      22.26 r
+  AHB_Master_B_Interface_block/U49/Y (CLKBUFX8M)          0.87      23.12 r
+  AHB_Master_B_Interface_block/PRDATA[22] (AHB_lite_master_test_1)
+                                                          0.00      23.12 r
+  PRDATA_B[22] (out)                                      0.00      23.12 r
+  data arrival time                                                 23.12
+
+  clock CLK (rise edge)                                 100.00     100.00
+  clock network delay (ideal)                             0.00     100.00
+  clock uncertainty                                      -0.20      99.80
+  output external delay                                 -20.00      79.80
+  data required time                                                79.80
+  --------------------------------------------------------------------------
+  data required time                                                79.80
+  data arrival time                                                -23.12
+  --------------------------------------------------------------------------
+  slack (MET)                                                       56.68
+
+
+  Startpoint: arbiter_WR (input port clocked by CLK)
+  Endpoint: PRDATA_B[21]
+            (output port clocked by CLK)
+  Path Group: INOUT
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                   20.00      20.00 r
+  arbiter_WR (in)                                         0.01      20.01 r
+  U2/Y (BUFX2M)                                           0.19      20.20 r
+  AHB_Multiplexer_block/arbiter_WR (Mux_test_1)           0.00      20.20 r
+  AHB_Multiplexer_block/U239/Y (INVX2M)                   0.06      20.25 f
+  AHB_Multiplexer_block/U383/Y (AOI32X1M)                 0.19      20.45 r
+  AHB_Multiplexer_block/HREADY_B (Mux_test_1)             0.00      20.45 r
+  AHB_Master_B_Interface_block/HREADY (AHB_lite_master_test_1)
+                                                          0.00      20.45 r
+  AHB_Master_B_Interface_block/U145/Y (CLKBUFX8M)         0.93      21.38 r
+  AHB_Master_B_Interface_block/U926/Y (CLKINVX1M)         0.19      21.57 f
+  AHB_Master_B_Interface_block/U122/Y (BUFX2M)            0.20      21.77 f
+  AHB_Master_B_Interface_block/U119/Y (BUFX2M)            0.32      22.09 f
+  AHB_Master_B_Interface_block/U56/Y (NOR2BX2M)           0.17      22.26 r
+  AHB_Master_B_Interface_block/U55/Y (CLKBUFX8M)          0.87      23.12 r
+  AHB_Master_B_Interface_block/PRDATA[21] (AHB_lite_master_test_1)
+                                                          0.00      23.12 r
+  PRDATA_B[21] (out)                                      0.00      23.12 r
+  data arrival time                                                 23.12
+
+  clock CLK (rise edge)                                 100.00     100.00
+  clock network delay (ideal)                             0.00     100.00
+  clock uncertainty                                      -0.20      99.80
+  output external delay                                 -20.00      79.80
+  data required time                                                79.80
+  --------------------------------------------------------------------------
+  data required time                                                79.80
+  data arrival time                                                -23.12
+  --------------------------------------------------------------------------
+  slack (MET)                                                       56.68
+
+
+  Startpoint: arbiter_WR (input port clocked by CLK)
+  Endpoint: PRDATA_B[20]
+            (output port clocked by CLK)
+  Path Group: INOUT
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                   20.00      20.00 r
+  arbiter_WR (in)                                         0.01      20.01 r
+  U2/Y (BUFX2M)                                           0.19      20.20 r
+  AHB_Multiplexer_block/arbiter_WR (Mux_test_1)           0.00      20.20 r
+  AHB_Multiplexer_block/U239/Y (INVX2M)                   0.06      20.25 f
+  AHB_Multiplexer_block/U383/Y (AOI32X1M)                 0.19      20.45 r
+  AHB_Multiplexer_block/HREADY_B (Mux_test_1)             0.00      20.45 r
+  AHB_Master_B_Interface_block/HREADY (AHB_lite_master_test_1)
+                                                          0.00      20.45 r
+  AHB_Master_B_Interface_block/U145/Y (CLKBUFX8M)         0.93      21.38 r
+  AHB_Master_B_Interface_block/U926/Y (CLKINVX1M)         0.19      21.57 f
+  AHB_Master_B_Interface_block/U122/Y (BUFX2M)            0.20      21.77 f
+  AHB_Master_B_Interface_block/U119/Y (BUFX2M)            0.32      22.09 f
+  AHB_Master_B_Interface_block/U62/Y (NOR2BX2M)           0.17      22.26 r
+  AHB_Master_B_Interface_block/U61/Y (CLKBUFX8M)          0.87      23.12 r
+  AHB_Master_B_Interface_block/PRDATA[20] (AHB_lite_master_test_1)
+                                                          0.00      23.12 r
+  PRDATA_B[20] (out)                                      0.00      23.12 r
+  data arrival time                                                 23.12
+
+  clock CLK (rise edge)                                 100.00     100.00
+  clock network delay (ideal)                             0.00     100.00
+  clock uncertainty                                      -0.20      99.80
+  output external delay                                 -20.00      79.80
+  data required time                                                79.80
+  --------------------------------------------------------------------------
+  data required time                                                79.80
+  data arrival time                                                -23.12
+  --------------------------------------------------------------------------
+  slack (MET)                                                       56.68
+
+
+  Startpoint: arbiter_WR (input port clocked by CLK)
+  Endpoint: PRDATA_B[16]
+            (output port clocked by CLK)
+  Path Group: INOUT
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                   20.00      20.00 r
+  arbiter_WR (in)                                         0.01      20.01 r
+  U2/Y (BUFX2M)                                           0.19      20.20 r
+  AHB_Multiplexer_block/arbiter_WR (Mux_test_1)           0.00      20.20 r
+  AHB_Multiplexer_block/U239/Y (INVX2M)                   0.06      20.25 f
+  AHB_Multiplexer_block/U383/Y (AOI32X1M)                 0.19      20.45 r
+  AHB_Multiplexer_block/HREADY_B (Mux_test_1)             0.00      20.45 r
+  AHB_Master_B_Interface_block/HREADY (AHB_lite_master_test_1)
+                                                          0.00      20.45 r
+  AHB_Master_B_Interface_block/U145/Y (CLKBUFX8M)         0.93      21.38 r
+  AHB_Master_B_Interface_block/U926/Y (CLKINVX1M)         0.19      21.57 f
+  AHB_Master_B_Interface_block/U122/Y (BUFX2M)            0.20      21.77 f
+  AHB_Master_B_Interface_block/U119/Y (BUFX2M)            0.32      22.09 f
+  AHB_Master_B_Interface_block/U30/Y (NOR2BX2M)           0.17      22.26 r
+  AHB_Master_B_Interface_block/U29/Y (CLKBUFX8M)          0.87      23.12 r
+  AHB_Master_B_Interface_block/PRDATA[16] (AHB_lite_master_test_1)
+                                                          0.00      23.12 r
+  PRDATA_B[16] (out)                                      0.00      23.12 r
+  data arrival time                                                 23.12
+
+  clock CLK (rise edge)                                 100.00     100.00
+  clock network delay (ideal)                             0.00     100.00
+  clock uncertainty                                      -0.20      99.80
+  output external delay                                 -20.00      79.80
+  data required time                                                79.80
+  --------------------------------------------------------------------------
+  data required time                                                79.80
+  data arrival time                                                -23.12
+  --------------------------------------------------------------------------
+  slack (MET)                                                       56.68
+
+
+  Startpoint: arbiter_WR (input port clocked by CLK)
+  Endpoint: PRDATA_B[15]
+            (output port clocked by CLK)
+  Path Group: INOUT
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                   20.00      20.00 r
+  arbiter_WR (in)                                         0.01      20.01 r
+  U2/Y (BUFX2M)                                           0.19      20.20 r
+  AHB_Multiplexer_block/arbiter_WR (Mux_test_1)           0.00      20.20 r
+  AHB_Multiplexer_block/U239/Y (INVX2M)                   0.06      20.25 f
+  AHB_Multiplexer_block/U383/Y (AOI32X1M)                 0.19      20.45 r
+  AHB_Multiplexer_block/HREADY_B (Mux_test_1)             0.00      20.45 r
+  AHB_Master_B_Interface_block/HREADY (AHB_lite_master_test_1)
+                                                          0.00      20.45 r
+  AHB_Master_B_Interface_block/U145/Y (CLKBUFX8M)         0.93      21.38 r
+  AHB_Master_B_Interface_block/U926/Y (CLKINVX1M)         0.19      21.57 f
+  AHB_Master_B_Interface_block/U122/Y (BUFX2M)            0.20      21.77 f
+  AHB_Master_B_Interface_block/U119/Y (BUFX2M)            0.32      22.09 f
+  AHB_Master_B_Interface_block/U34/Y (NOR2BX2M)           0.17      22.26 r
+  AHB_Master_B_Interface_block/U33/Y (CLKBUFX8M)          0.87      23.12 r
+  AHB_Master_B_Interface_block/PRDATA[15] (AHB_lite_master_test_1)
+                                                          0.00      23.12 r
+  PRDATA_B[15] (out)                                      0.00      23.12 r
+  data arrival time                                                 23.12
+
+  clock CLK (rise edge)                                 100.00     100.00
+  clock network delay (ideal)                             0.00     100.00
+  clock uncertainty                                      -0.20      99.80
+  output external delay                                 -20.00      79.80
+  data required time                                                79.80
+  --------------------------------------------------------------------------
+  data required time                                                79.80
+  data arrival time                                                -23.12
+  --------------------------------------------------------------------------
+  slack (MET)                                                       56.68
+
+
+  Startpoint: arbiter_WR (input port clocked by CLK)
+  Endpoint: PRDATA_B[14]
+            (output port clocked by CLK)
+  Path Group: INOUT
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                   20.00      20.00 r
+  arbiter_WR (in)                                         0.01      20.01 r
+  U2/Y (BUFX2M)                                           0.19      20.20 r
+  AHB_Multiplexer_block/arbiter_WR (Mux_test_1)           0.00      20.20 r
+  AHB_Multiplexer_block/U239/Y (INVX2M)                   0.06      20.25 f
+  AHB_Multiplexer_block/U383/Y (AOI32X1M)                 0.19      20.45 r
+  AHB_Multiplexer_block/HREADY_B (Mux_test_1)             0.00      20.45 r
+  AHB_Master_B_Interface_block/HREADY (AHB_lite_master_test_1)
+                                                          0.00      20.45 r
+  AHB_Master_B_Interface_block/U145/Y (CLKBUFX8M)         0.93      21.38 r
+  AHB_Master_B_Interface_block/U926/Y (CLKINVX1M)         0.19      21.57 f
+  AHB_Master_B_Interface_block/U122/Y (BUFX2M)            0.20      21.77 f
+  AHB_Master_B_Interface_block/U119/Y (BUFX2M)            0.32      22.09 f
+  AHB_Master_B_Interface_block/U40/Y (NOR2BX2M)           0.17      22.26 r
+  AHB_Master_B_Interface_block/U39/Y (CLKBUFX8M)          0.87      23.12 r
+  AHB_Master_B_Interface_block/PRDATA[14] (AHB_lite_master_test_1)
+                                                          0.00      23.12 r
+  PRDATA_B[14] (out)                                      0.00      23.12 r
+  data arrival time                                                 23.12
+
+  clock CLK (rise edge)                                 100.00     100.00
+  clock network delay (ideal)                             0.00     100.00
+  clock uncertainty                                      -0.20      99.80
+  output external delay                                 -20.00      79.80
+  data required time                                                79.80
+  --------------------------------------------------------------------------
+  data required time                                                79.80
+  data arrival time                                                -23.12
+  --------------------------------------------------------------------------
+  slack (MET)                                                       56.68
+
+
+  Startpoint: arbiter_WR (input port clocked by CLK)
+  Endpoint: PRDATA_B[13]
+            (output port clocked by CLK)
+  Path Group: INOUT
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                   20.00      20.00 r
+  arbiter_WR (in)                                         0.01      20.01 r
+  U2/Y (BUFX2M)                                           0.19      20.20 r
+  AHB_Multiplexer_block/arbiter_WR (Mux_test_1)           0.00      20.20 r
+  AHB_Multiplexer_block/U239/Y (INVX2M)                   0.06      20.25 f
+  AHB_Multiplexer_block/U383/Y (AOI32X1M)                 0.19      20.45 r
+  AHB_Multiplexer_block/HREADY_B (Mux_test_1)             0.00      20.45 r
+  AHB_Master_B_Interface_block/HREADY (AHB_lite_master_test_1)
+                                                          0.00      20.45 r
+  AHB_Master_B_Interface_block/U145/Y (CLKBUFX8M)         0.93      21.38 r
+  AHB_Master_B_Interface_block/U926/Y (CLKINVX1M)         0.19      21.57 f
+  AHB_Master_B_Interface_block/U122/Y (BUFX2M)            0.20      21.77 f
+  AHB_Master_B_Interface_block/U119/Y (BUFX2M)            0.32      22.09 f
+  AHB_Master_B_Interface_block/U46/Y (NOR2BX2M)           0.17      22.26 r
+  AHB_Master_B_Interface_block/U45/Y (CLKBUFX8M)          0.87      23.12 r
+  AHB_Master_B_Interface_block/PRDATA[13] (AHB_lite_master_test_1)
+                                                          0.00      23.12 r
+  PRDATA_B[13] (out)                                      0.00      23.12 r
+  data arrival time                                                 23.12
+
+  clock CLK (rise edge)                                 100.00     100.00
+  clock network delay (ideal)                             0.00     100.00
+  clock uncertainty                                      -0.20      99.80
+  output external delay                                 -20.00      79.80
+  data required time                                                79.80
+  --------------------------------------------------------------------------
+  data required time                                                79.80
+  data arrival time                                                -23.12
+  --------------------------------------------------------------------------
+  slack (MET)                                                       56.68
+
+
+  Startpoint: arbiter_WR (input port clocked by CLK)
+  Endpoint: PRDATA_B[12]
+            (output port clocked by CLK)
+  Path Group: INOUT
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                   20.00      20.00 r
+  arbiter_WR (in)                                         0.01      20.01 r
+  U2/Y (BUFX2M)                                           0.19      20.20 r
+  AHB_Multiplexer_block/arbiter_WR (Mux_test_1)           0.00      20.20 r
+  AHB_Multiplexer_block/U239/Y (INVX2M)                   0.06      20.25 f
+  AHB_Multiplexer_block/U383/Y (AOI32X1M)                 0.19      20.45 r
+  AHB_Multiplexer_block/HREADY_B (Mux_test_1)             0.00      20.45 r
+  AHB_Master_B_Interface_block/HREADY (AHB_lite_master_test_1)
+                                                          0.00      20.45 r
+  AHB_Master_B_Interface_block/U145/Y (CLKBUFX8M)         0.93      21.38 r
+  AHB_Master_B_Interface_block/U926/Y (CLKINVX1M)         0.19      21.57 f
+  AHB_Master_B_Interface_block/U122/Y (BUFX2M)            0.20      21.77 f
+  AHB_Master_B_Interface_block/U119/Y (BUFX2M)            0.32      22.09 f
+  AHB_Master_B_Interface_block/U52/Y (NOR2BX2M)           0.17      22.26 r
+  AHB_Master_B_Interface_block/U51/Y (CLKBUFX8M)          0.87      23.12 r
+  AHB_Master_B_Interface_block/PRDATA[12] (AHB_lite_master_test_1)
+                                                          0.00      23.12 r
+  PRDATA_B[12] (out)                                      0.00      23.12 r
+  data arrival time                                                 23.12
+
+  clock CLK (rise edge)                                 100.00     100.00
+  clock network delay (ideal)                             0.00     100.00
+  clock uncertainty                                      -0.20      99.80
+  output external delay                                 -20.00      79.80
+  data required time                                                79.80
+  --------------------------------------------------------------------------
+  data required time                                                79.80
+  data arrival time                                                -23.12
+  --------------------------------------------------------------------------
+  slack (MET)                                                       56.68
+
+
+  Startpoint: arbiter_WR (input port clocked by CLK)
+  Endpoint: PRDATA_B[11]
+            (output port clocked by CLK)
+  Path Group: INOUT
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                   20.00      20.00 r
+  arbiter_WR (in)                                         0.01      20.01 r
+  U2/Y (BUFX2M)                                           0.19      20.20 r
+  AHB_Multiplexer_block/arbiter_WR (Mux_test_1)           0.00      20.20 r
+  AHB_Multiplexer_block/U239/Y (INVX2M)                   0.06      20.25 f
+  AHB_Multiplexer_block/U383/Y (AOI32X1M)                 0.19      20.45 r
+  AHB_Multiplexer_block/HREADY_B (Mux_test_1)             0.00      20.45 r
+  AHB_Master_B_Interface_block/HREADY (AHB_lite_master_test_1)
+                                                          0.00      20.45 r
+  AHB_Master_B_Interface_block/U145/Y (CLKBUFX8M)         0.93      21.38 r
+  AHB_Master_B_Interface_block/U926/Y (CLKINVX1M)         0.19      21.57 f
+  AHB_Master_B_Interface_block/U122/Y (BUFX2M)            0.20      21.77 f
+  AHB_Master_B_Interface_block/U119/Y (BUFX2M)            0.32      22.09 f
+  AHB_Master_B_Interface_block/U58/Y (NOR2BX2M)           0.17      22.26 r
+  AHB_Master_B_Interface_block/U57/Y (CLKBUFX8M)          0.87      23.12 r
+  AHB_Master_B_Interface_block/PRDATA[11] (AHB_lite_master_test_1)
+                                                          0.00      23.12 r
+  PRDATA_B[11] (out)                                      0.00      23.12 r
+  data arrival time                                                 23.12
+
+  clock CLK (rise edge)                                 100.00     100.00
+  clock network delay (ideal)                             0.00     100.00
+  clock uncertainty                                      -0.20      99.80
+  output external delay                                 -20.00      79.80
+  data required time                                                79.80
+  --------------------------------------------------------------------------
+  data required time                                                79.80
+  data arrival time                                                -23.12
+  --------------------------------------------------------------------------
+  slack (MET)                                                       56.68
+
+
+  Startpoint: arbiter_WR (input port clocked by CLK)
+  Endpoint: PRDATA_B[10]
+            (output port clocked by CLK)
+  Path Group: INOUT
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                   20.00      20.00 r
+  arbiter_WR (in)                                         0.01      20.01 r
+  U2/Y (BUFX2M)                                           0.19      20.20 r
+  AHB_Multiplexer_block/arbiter_WR (Mux_test_1)           0.00      20.20 r
+  AHB_Multiplexer_block/U239/Y (INVX2M)                   0.06      20.25 f
+  AHB_Multiplexer_block/U383/Y (AOI32X1M)                 0.19      20.45 r
+  AHB_Multiplexer_block/HREADY_B (Mux_test_1)             0.00      20.45 r
+  AHB_Master_B_Interface_block/HREADY (AHB_lite_master_test_1)
+                                                          0.00      20.45 r
+  AHB_Master_B_Interface_block/U145/Y (CLKBUFX8M)         0.93      21.38 r
+  AHB_Master_B_Interface_block/U926/Y (CLKINVX1M)         0.19      21.57 f
+  AHB_Master_B_Interface_block/U122/Y (BUFX2M)            0.20      21.77 f
+  AHB_Master_B_Interface_block/U119/Y (BUFX2M)            0.32      22.09 f
+  AHB_Master_B_Interface_block/U64/Y (NOR2BX2M)           0.17      22.26 r
+  AHB_Master_B_Interface_block/U63/Y (CLKBUFX8M)          0.87      23.12 r
+  AHB_Master_B_Interface_block/PRDATA[10] (AHB_lite_master_test_1)
+                                                          0.00      23.12 r
+  PRDATA_B[10] (out)                                      0.00      23.12 r
+  data arrival time                                                 23.12
+
+  clock CLK (rise edge)                                 100.00     100.00
+  clock network delay (ideal)                             0.00     100.00
+  clock uncertainty                                      -0.20      99.80
+  output external delay                                 -20.00      79.80
+  data required time                                                79.80
+  --------------------------------------------------------------------------
+  data required time                                                79.80
+  data arrival time                                                -23.12
+  --------------------------------------------------------------------------
+  slack (MET)                                                       56.68
+
+
+  Startpoint: arbiter_WR (input port clocked by CLK)
+  Endpoint: PRDATA_B[1]
+            (output port clocked by CLK)
+  Path Group: INOUT
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                   20.00      20.00 r
+  arbiter_WR (in)                                         0.01      20.01 r
+  U2/Y (BUFX2M)                                           0.19      20.20 r
+  AHB_Multiplexer_block/arbiter_WR (Mux_test_1)           0.00      20.20 r
+  AHB_Multiplexer_block/U239/Y (INVX2M)                   0.06      20.25 f
+  AHB_Multiplexer_block/U383/Y (AOI32X1M)                 0.19      20.45 r
+  AHB_Multiplexer_block/HREADY_B (Mux_test_1)             0.00      20.45 r
+  AHB_Master_B_Interface_block/HREADY (AHB_lite_master_test_1)
+                                                          0.00      20.45 r
+  AHB_Master_B_Interface_block/U145/Y (CLKBUFX8M)         0.93      21.38 r
+  AHB_Master_B_Interface_block/U926/Y (CLKINVX1M)         0.19      21.57 f
+  AHB_Master_B_Interface_block/U122/Y (BUFX2M)            0.20      21.77 f
+  AHB_Master_B_Interface_block/U119/Y (BUFX2M)            0.32      22.09 f
+  AHB_Master_B_Interface_block/U70/Y (NOR2BX2M)           0.17      22.26 r
+  AHB_Master_B_Interface_block/U69/Y (CLKBUFX8M)          0.87      23.12 r
+  AHB_Master_B_Interface_block/PRDATA[1] (AHB_lite_master_test_1)
+                                                          0.00      23.12 r
+  PRDATA_B[1] (out)                                       0.00      23.12 r
+  data arrival time                                                 23.12
+
+  clock CLK (rise edge)                                 100.00     100.00
+  clock network delay (ideal)                             0.00     100.00
+  clock uncertainty                                      -0.20      99.80
+  output external delay                                 -20.00      79.80
+  data required time                                                79.80
+  --------------------------------------------------------------------------
+  data required time                                                79.80
+  data arrival time                                                -23.12
+  --------------------------------------------------------------------------
+  slack (MET)                                                       56.68
+
+
+  Startpoint: arbiter_WR (input port clocked by CLK)
+  Endpoint: PRDATA_B[0]
+            (output port clocked by CLK)
+  Path Group: INOUT
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock CLK (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                   20.00      20.00 r
+  arbiter_WR (in)                                         0.01      20.01 r
+  U2/Y (BUFX2M)                                           0.19      20.20 r
+  AHB_Multiplexer_block/arbiter_WR (Mux_test_1)           0.00      20.20 r
+  AHB_Multiplexer_block/U239/Y (INVX2M)                   0.06      20.25 f
+  AHB_Multiplexer_block/U383/Y (AOI32X1M)                 0.19      20.45 r
+  AHB_Multiplexer_block/HREADY_B (Mux_test_1)             0.00      20.45 r
+  AHB_Master_B_Interface_block/HREADY (AHB_lite_master_test_1)
+                                                          0.00      20.45 r
+  AHB_Master_B_Interface_block/U145/Y (CLKBUFX8M)         0.93      21.38 r
+  AHB_Master_B_Interface_block/U926/Y (CLKINVX1M)         0.19      21.57 f
+  AHB_Master_B_Interface_block/U122/Y (BUFX2M)            0.20      21.77 f
+  AHB_Master_B_Interface_block/U119/Y (BUFX2M)            0.32      22.09 f
+  AHB_Master_B_Interface_block/U74/Y (NOR2BX2M)           0.17      22.26 r
+  AHB_Master_B_Interface_block/U73/Y (CLKBUFX8M)          0.87      23.12 r
+  AHB_Master_B_Interface_block/PRDATA[0] (AHB_lite_master_test_1)
+                                                          0.00      23.12 r
+  PRDATA_B[0] (out)                                       0.00      23.12 r
+  data arrival time                                                 23.12
+
+  clock CLK (rise edge)                                 100.00     100.00
+  clock network delay (ideal)                             0.00     100.00
+  clock uncertainty                                      -0.20      99.80
+  output external delay                                 -20.00      79.80
+  data required time                                                79.80
+  --------------------------------------------------------------------------
+  data required time                                                79.80
+  data arrival time                                                -23.12
+  --------------------------------------------------------------------------
+  slack (MET)                                                       56.68
+
+
+  Startpoint: scan_en (input port clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[0][19]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: INREG
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                  200.00     200.00 r
+  scan_en (in)                                            0.24     200.24 r
+  U77/Y (CLKINVX40M)                                      0.10     200.34 f
+  U76/Y (CLKINVX40M)                                      0.19     200.54 r
+  RiscV/test_se (RV32I_pipelined_test_1)                  0.00     200.54 r
+  RiscV/U84/Y (CLKINVX40M)                                0.08     200.62 f
+  RiscV/U83/Y (CLKINVX40M)                                0.18     200.80 r
+  RiscV/register_file/test_se (Reg_file_test_1)           0.00     200.80 r
+  RiscV/register_file/U130/Y (CLKBUFX24M)                 0.17     200.97 r
+  RiscV/register_file/U126/Y (CLKBUFX40M)                 0.12     201.08 r
+  RiscV/register_file/U96/Y (CLKBUFX40M)                  0.11     201.19 r
+  RiscV/register_file/U70/Y (CLKBUFX32M)                  0.11     201.31 r
+  RiscV/register_file/Registers_reg[0][19]/SE (SDFFNHX1M)
+                                                          0.00     201.31 r
+  data arrival time                                                201.31
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[0][19]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.24     499.56
+  data required time                                               499.56
+  --------------------------------------------------------------------------
+  data required time                                               499.56
+  data arrival time                                               -201.31
+  --------------------------------------------------------------------------
+  slack (MET)                                                      298.26
+
+
+  Startpoint: scan_en (input port clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[0][18]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: INREG
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                  200.00     200.00 r
+  scan_en (in)                                            0.24     200.24 r
+  U77/Y (CLKINVX40M)                                      0.10     200.34 f
+  U76/Y (CLKINVX40M)                                      0.19     200.54 r
+  RiscV/test_se (RV32I_pipelined_test_1)                  0.00     200.54 r
+  RiscV/U84/Y (CLKINVX40M)                                0.08     200.62 f
+  RiscV/U83/Y (CLKINVX40M)                                0.18     200.80 r
+  RiscV/register_file/test_se (Reg_file_test_1)           0.00     200.80 r
+  RiscV/register_file/U130/Y (CLKBUFX24M)                 0.17     200.97 r
+  RiscV/register_file/U126/Y (CLKBUFX40M)                 0.12     201.08 r
+  RiscV/register_file/U96/Y (CLKBUFX40M)                  0.11     201.19 r
+  RiscV/register_file/U70/Y (CLKBUFX32M)                  0.11     201.31 r
+  RiscV/register_file/Registers_reg[0][18]/SE (SDFFNHX1M)
+                                                          0.00     201.31 r
+  data arrival time                                                201.31
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[0][18]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.24     499.56
+  data required time                                               499.56
+  --------------------------------------------------------------------------
+  data required time                                               499.56
+  data arrival time                                               -201.31
+  --------------------------------------------------------------------------
+  slack (MET)                                                      298.26
+
+
+  Startpoint: scan_en (input port clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[0][17]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: INREG
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                  200.00     200.00 r
+  scan_en (in)                                            0.24     200.24 r
+  U77/Y (CLKINVX40M)                                      0.10     200.34 f
+  U76/Y (CLKINVX40M)                                      0.19     200.54 r
+  RiscV/test_se (RV32I_pipelined_test_1)                  0.00     200.54 r
+  RiscV/U84/Y (CLKINVX40M)                                0.08     200.62 f
+  RiscV/U83/Y (CLKINVX40M)                                0.18     200.80 r
+  RiscV/register_file/test_se (Reg_file_test_1)           0.00     200.80 r
+  RiscV/register_file/U130/Y (CLKBUFX24M)                 0.17     200.97 r
+  RiscV/register_file/U126/Y (CLKBUFX40M)                 0.12     201.08 r
+  RiscV/register_file/U96/Y (CLKBUFX40M)                  0.11     201.19 r
+  RiscV/register_file/U70/Y (CLKBUFX32M)                  0.11     201.31 r
+  RiscV/register_file/Registers_reg[0][17]/SE (SDFFNHX1M)
+                                                          0.00     201.31 r
+  data arrival time                                                201.31
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[0][17]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.24     499.56
+  data required time                                               499.56
+  --------------------------------------------------------------------------
+  data required time                                               499.56
+  data arrival time                                               -201.31
+  --------------------------------------------------------------------------
+  slack (MET)                                                      298.26
+
+
+  Startpoint: scan_en (input port clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[0][16]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: INREG
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                  200.00     200.00 r
+  scan_en (in)                                            0.24     200.24 r
+  U77/Y (CLKINVX40M)                                      0.10     200.34 f
+  U76/Y (CLKINVX40M)                                      0.19     200.54 r
+  RiscV/test_se (RV32I_pipelined_test_1)                  0.00     200.54 r
+  RiscV/U84/Y (CLKINVX40M)                                0.08     200.62 f
+  RiscV/U83/Y (CLKINVX40M)                                0.18     200.80 r
+  RiscV/register_file/test_se (Reg_file_test_1)           0.00     200.80 r
+  RiscV/register_file/U130/Y (CLKBUFX24M)                 0.17     200.97 r
+  RiscV/register_file/U126/Y (CLKBUFX40M)                 0.12     201.08 r
+  RiscV/register_file/U96/Y (CLKBUFX40M)                  0.11     201.19 r
+  RiscV/register_file/U70/Y (CLKBUFX32M)                  0.11     201.31 r
+  RiscV/register_file/Registers_reg[0][16]/SE (SDFFNHX1M)
+                                                          0.00     201.31 r
+  data arrival time                                                201.31
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[0][16]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.24     499.56
+  data required time                                               499.56
+  --------------------------------------------------------------------------
+  data required time                                               499.56
+  data arrival time                                               -201.31
+  --------------------------------------------------------------------------
+  slack (MET)                                                      298.26
+
+
+  Startpoint: scan_en (input port clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[0][15]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: INREG
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                  200.00     200.00 r
+  scan_en (in)                                            0.24     200.24 r
+  U77/Y (CLKINVX40M)                                      0.10     200.34 f
+  U76/Y (CLKINVX40M)                                      0.19     200.54 r
+  RiscV/test_se (RV32I_pipelined_test_1)                  0.00     200.54 r
+  RiscV/U84/Y (CLKINVX40M)                                0.08     200.62 f
+  RiscV/U83/Y (CLKINVX40M)                                0.18     200.80 r
+  RiscV/register_file/test_se (Reg_file_test_1)           0.00     200.80 r
+  RiscV/register_file/U130/Y (CLKBUFX24M)                 0.17     200.97 r
+  RiscV/register_file/U126/Y (CLKBUFX40M)                 0.12     201.08 r
+  RiscV/register_file/U96/Y (CLKBUFX40M)                  0.11     201.19 r
+  RiscV/register_file/U70/Y (CLKBUFX32M)                  0.11     201.31 r
+  RiscV/register_file/Registers_reg[0][15]/SE (SDFFNHX1M)
+                                                          0.00     201.31 r
+  data arrival time                                                201.31
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[0][15]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.24     499.56
+  data required time                                               499.56
+  --------------------------------------------------------------------------
+  data required time                                               499.56
+  data arrival time                                               -201.31
+  --------------------------------------------------------------------------
+  slack (MET)                                                      298.26
+
+
+  Startpoint: scan_en (input port clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[0][14]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: INREG
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                  200.00     200.00 r
+  scan_en (in)                                            0.24     200.24 r
+  U77/Y (CLKINVX40M)                                      0.10     200.34 f
+  U76/Y (CLKINVX40M)                                      0.19     200.54 r
+  RiscV/test_se (RV32I_pipelined_test_1)                  0.00     200.54 r
+  RiscV/U84/Y (CLKINVX40M)                                0.08     200.62 f
+  RiscV/U83/Y (CLKINVX40M)                                0.18     200.80 r
+  RiscV/register_file/test_se (Reg_file_test_1)           0.00     200.80 r
+  RiscV/register_file/U130/Y (CLKBUFX24M)                 0.17     200.97 r
+  RiscV/register_file/U126/Y (CLKBUFX40M)                 0.12     201.08 r
+  RiscV/register_file/U96/Y (CLKBUFX40M)                  0.11     201.19 r
+  RiscV/register_file/U70/Y (CLKBUFX32M)                  0.11     201.31 r
+  RiscV/register_file/Registers_reg[0][14]/SE (SDFFNHX1M)
+                                                          0.00     201.31 r
+  data arrival time                                                201.31
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[0][14]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.24     499.56
+  data required time                                               499.56
+  --------------------------------------------------------------------------
+  data required time                                               499.56
+  data arrival time                                               -201.31
+  --------------------------------------------------------------------------
+  slack (MET)                                                      298.26
+
+
+  Startpoint: scan_en (input port clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[0][13]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: INREG
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                  200.00     200.00 r
+  scan_en (in)                                            0.24     200.24 r
+  U77/Y (CLKINVX40M)                                      0.10     200.34 f
+  U76/Y (CLKINVX40M)                                      0.19     200.54 r
+  RiscV/test_se (RV32I_pipelined_test_1)                  0.00     200.54 r
+  RiscV/U84/Y (CLKINVX40M)                                0.08     200.62 f
+  RiscV/U83/Y (CLKINVX40M)                                0.18     200.80 r
+  RiscV/register_file/test_se (Reg_file_test_1)           0.00     200.80 r
+  RiscV/register_file/U130/Y (CLKBUFX24M)                 0.17     200.97 r
+  RiscV/register_file/U126/Y (CLKBUFX40M)                 0.12     201.08 r
+  RiscV/register_file/U96/Y (CLKBUFX40M)                  0.11     201.19 r
+  RiscV/register_file/U70/Y (CLKBUFX32M)                  0.11     201.31 r
+  RiscV/register_file/Registers_reg[0][13]/SE (SDFFNHX1M)
+                                                          0.00     201.31 r
+  data arrival time                                                201.31
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[0][13]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.24     499.56
+  data required time                                               499.56
+  --------------------------------------------------------------------------
+  data required time                                               499.56
+  data arrival time                                               -201.31
+  --------------------------------------------------------------------------
+  slack (MET)                                                      298.26
+
+
+  Startpoint: scan_en (input port clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[0][12]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: INREG
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                  200.00     200.00 r
+  scan_en (in)                                            0.24     200.24 r
+  U77/Y (CLKINVX40M)                                      0.10     200.34 f
+  U76/Y (CLKINVX40M)                                      0.19     200.54 r
+  RiscV/test_se (RV32I_pipelined_test_1)                  0.00     200.54 r
+  RiscV/U84/Y (CLKINVX40M)                                0.08     200.62 f
+  RiscV/U83/Y (CLKINVX40M)                                0.18     200.80 r
+  RiscV/register_file/test_se (Reg_file_test_1)           0.00     200.80 r
+  RiscV/register_file/U130/Y (CLKBUFX24M)                 0.17     200.97 r
+  RiscV/register_file/U126/Y (CLKBUFX40M)                 0.12     201.08 r
+  RiscV/register_file/U96/Y (CLKBUFX40M)                  0.11     201.19 r
+  RiscV/register_file/U70/Y (CLKBUFX32M)                  0.11     201.31 r
+  RiscV/register_file/Registers_reg[0][12]/SE (SDFFNHX1M)
+                                                          0.00     201.31 r
+  data arrival time                                                201.31
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[0][12]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.24     499.56
+  data required time                                               499.56
+  --------------------------------------------------------------------------
+  data required time                                               499.56
+  data arrival time                                               -201.31
+  --------------------------------------------------------------------------
+  slack (MET)                                                      298.26
+
+
+  Startpoint: scan_en (input port clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[0][11]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: INREG
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                  200.00     200.00 r
+  scan_en (in)                                            0.24     200.24 r
+  U77/Y (CLKINVX40M)                                      0.10     200.34 f
+  U76/Y (CLKINVX40M)                                      0.19     200.54 r
+  RiscV/test_se (RV32I_pipelined_test_1)                  0.00     200.54 r
+  RiscV/U84/Y (CLKINVX40M)                                0.08     200.62 f
+  RiscV/U83/Y (CLKINVX40M)                                0.18     200.80 r
+  RiscV/register_file/test_se (Reg_file_test_1)           0.00     200.80 r
+  RiscV/register_file/U130/Y (CLKBUFX24M)                 0.17     200.97 r
+  RiscV/register_file/U126/Y (CLKBUFX40M)                 0.12     201.08 r
+  RiscV/register_file/U96/Y (CLKBUFX40M)                  0.11     201.19 r
+  RiscV/register_file/U70/Y (CLKBUFX32M)                  0.11     201.31 r
+  RiscV/register_file/Registers_reg[0][11]/SE (SDFFNHX1M)
+                                                          0.00     201.31 r
+  data arrival time                                                201.31
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[0][11]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.24     499.56
+  data required time                                               499.56
+  --------------------------------------------------------------------------
+  data required time                                               499.56
+  data arrival time                                               -201.31
+  --------------------------------------------------------------------------
+  slack (MET)                                                      298.26
+
+
+  Startpoint: scan_en (input port clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[0][10]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: INREG
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                  200.00     200.00 r
+  scan_en (in)                                            0.24     200.24 r
+  U77/Y (CLKINVX40M)                                      0.10     200.34 f
+  U76/Y (CLKINVX40M)                                      0.19     200.54 r
+  RiscV/test_se (RV32I_pipelined_test_1)                  0.00     200.54 r
+  RiscV/U84/Y (CLKINVX40M)                                0.08     200.62 f
+  RiscV/U83/Y (CLKINVX40M)                                0.18     200.80 r
+  RiscV/register_file/test_se (Reg_file_test_1)           0.00     200.80 r
+  RiscV/register_file/U130/Y (CLKBUFX24M)                 0.17     200.97 r
+  RiscV/register_file/U126/Y (CLKBUFX40M)                 0.12     201.08 r
+  RiscV/register_file/U96/Y (CLKBUFX40M)                  0.11     201.19 r
+  RiscV/register_file/U71/Y (CLKBUFX32M)                  0.11     201.31 r
+  RiscV/register_file/Registers_reg[0][10]/SE (SDFFNHX1M)
+                                                          0.00     201.31 r
+  data arrival time                                                201.31
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[0][10]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.24     499.56
+  data required time                                               499.56
+  --------------------------------------------------------------------------
+  data required time                                               499.56
+  data arrival time                                               -201.31
+  --------------------------------------------------------------------------
+  slack (MET)                                                      298.26
+
+
+  Startpoint: scan_en (input port clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[0][8]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: INREG
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                  200.00     200.00 r
+  scan_en (in)                                            0.24     200.24 r
+  U77/Y (CLKINVX40M)                                      0.10     200.34 f
+  U76/Y (CLKINVX40M)                                      0.19     200.54 r
+  RiscV/test_se (RV32I_pipelined_test_1)                  0.00     200.54 r
+  RiscV/U84/Y (CLKINVX40M)                                0.08     200.62 f
+  RiscV/U83/Y (CLKINVX40M)                                0.18     200.80 r
+  RiscV/register_file/test_se (Reg_file_test_1)           0.00     200.80 r
+  RiscV/register_file/U130/Y (CLKBUFX24M)                 0.17     200.97 r
+  RiscV/register_file/U126/Y (CLKBUFX40M)                 0.12     201.08 r
+  RiscV/register_file/U96/Y (CLKBUFX40M)                  0.11     201.19 r
+  RiscV/register_file/U71/Y (CLKBUFX32M)                  0.11     201.31 r
+  RiscV/register_file/Registers_reg[0][8]/SE (SDFFNHX1M)
+                                                          0.00     201.31 r
+  data arrival time                                                201.31
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[0][8]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.24     499.56
+  data required time                                               499.56
+  --------------------------------------------------------------------------
+  data required time                                               499.56
+  data arrival time                                               -201.31
+  --------------------------------------------------------------------------
+  slack (MET)                                                      298.26
+
+
+  Startpoint: scan_en (input port clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[0][7]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: INREG
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                  200.00     200.00 r
+  scan_en (in)                                            0.24     200.24 r
+  U77/Y (CLKINVX40M)                                      0.10     200.34 f
+  U76/Y (CLKINVX40M)                                      0.19     200.54 r
+  RiscV/test_se (RV32I_pipelined_test_1)                  0.00     200.54 r
+  RiscV/U84/Y (CLKINVX40M)                                0.08     200.62 f
+  RiscV/U83/Y (CLKINVX40M)                                0.18     200.80 r
+  RiscV/register_file/test_se (Reg_file_test_1)           0.00     200.80 r
+  RiscV/register_file/U130/Y (CLKBUFX24M)                 0.17     200.97 r
+  RiscV/register_file/U126/Y (CLKBUFX40M)                 0.12     201.08 r
+  RiscV/register_file/U96/Y (CLKBUFX40M)                  0.11     201.19 r
+  RiscV/register_file/U71/Y (CLKBUFX32M)                  0.11     201.31 r
+  RiscV/register_file/Registers_reg[0][7]/SE (SDFFNHX1M)
+                                                          0.00     201.31 r
+  data arrival time                                                201.31
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[0][7]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.24     499.56
+  data required time                                               499.56
+  --------------------------------------------------------------------------
+  data required time                                               499.56
+  data arrival time                                               -201.31
+  --------------------------------------------------------------------------
+  slack (MET)                                                      298.26
+
+
+  Startpoint: scan_en (input port clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[0][6]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: INREG
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                  200.00     200.00 r
+  scan_en (in)                                            0.24     200.24 r
+  U77/Y (CLKINVX40M)                                      0.10     200.34 f
+  U76/Y (CLKINVX40M)                                      0.19     200.54 r
+  RiscV/test_se (RV32I_pipelined_test_1)                  0.00     200.54 r
+  RiscV/U84/Y (CLKINVX40M)                                0.08     200.62 f
+  RiscV/U83/Y (CLKINVX40M)                                0.18     200.80 r
+  RiscV/register_file/test_se (Reg_file_test_1)           0.00     200.80 r
+  RiscV/register_file/U130/Y (CLKBUFX24M)                 0.17     200.97 r
+  RiscV/register_file/U126/Y (CLKBUFX40M)                 0.12     201.08 r
+  RiscV/register_file/U96/Y (CLKBUFX40M)                  0.11     201.19 r
+  RiscV/register_file/U71/Y (CLKBUFX32M)                  0.11     201.31 r
+  RiscV/register_file/Registers_reg[0][6]/SE (SDFFNHX1M)
+                                                          0.00     201.31 r
+  data arrival time                                                201.31
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[0][6]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.24     499.56
+  data required time                                               499.56
+  --------------------------------------------------------------------------
+  data required time                                               499.56
+  data arrival time                                               -201.31
+  --------------------------------------------------------------------------
+  slack (MET)                                                      298.26
+
+
+  Startpoint: scan_en (input port clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[0][5]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: INREG
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                  200.00     200.00 r
+  scan_en (in)                                            0.24     200.24 r
+  U77/Y (CLKINVX40M)                                      0.10     200.34 f
+  U76/Y (CLKINVX40M)                                      0.19     200.54 r
+  RiscV/test_se (RV32I_pipelined_test_1)                  0.00     200.54 r
+  RiscV/U84/Y (CLKINVX40M)                                0.08     200.62 f
+  RiscV/U83/Y (CLKINVX40M)                                0.18     200.80 r
+  RiscV/register_file/test_se (Reg_file_test_1)           0.00     200.80 r
+  RiscV/register_file/U130/Y (CLKBUFX24M)                 0.17     200.97 r
+  RiscV/register_file/U126/Y (CLKBUFX40M)                 0.12     201.08 r
+  RiscV/register_file/U96/Y (CLKBUFX40M)                  0.11     201.19 r
+  RiscV/register_file/U71/Y (CLKBUFX32M)                  0.11     201.31 r
+  RiscV/register_file/Registers_reg[0][5]/SE (SDFFNHX1M)
+                                                          0.00     201.31 r
+  data arrival time                                                201.31
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[0][5]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.24     499.56
+  data required time                                               499.56
+  --------------------------------------------------------------------------
+  data required time                                               499.56
+  data arrival time                                               -201.31
+  --------------------------------------------------------------------------
+  slack (MET)                                                      298.26
+
+
+  Startpoint: scan_en (input port clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[0][4]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: INREG
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                  200.00     200.00 r
+  scan_en (in)                                            0.24     200.24 r
+  U77/Y (CLKINVX40M)                                      0.10     200.34 f
+  U76/Y (CLKINVX40M)                                      0.19     200.54 r
+  RiscV/test_se (RV32I_pipelined_test_1)                  0.00     200.54 r
+  RiscV/U84/Y (CLKINVX40M)                                0.08     200.62 f
+  RiscV/U83/Y (CLKINVX40M)                                0.18     200.80 r
+  RiscV/register_file/test_se (Reg_file_test_1)           0.00     200.80 r
+  RiscV/register_file/U130/Y (CLKBUFX24M)                 0.17     200.97 r
+  RiscV/register_file/U126/Y (CLKBUFX40M)                 0.12     201.08 r
+  RiscV/register_file/U95/Y (CLKBUFX40M)                  0.11     201.19 r
+  RiscV/register_file/U72/Y (CLKBUFX32M)                  0.11     201.31 r
+  RiscV/register_file/Registers_reg[0][4]/SE (SDFFNHX1M)
+                                                          0.00     201.31 r
+  data arrival time                                                201.31
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[0][4]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.24     499.56
+  data required time                                               499.56
+  --------------------------------------------------------------------------
+  data required time                                               499.56
+  data arrival time                                               -201.31
+  --------------------------------------------------------------------------
+  slack (MET)                                                      298.26
+
+
+  Startpoint: scan_en (input port clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[0][3]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: INREG
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                  200.00     200.00 r
+  scan_en (in)                                            0.24     200.24 r
+  U77/Y (CLKINVX40M)                                      0.10     200.34 f
+  U76/Y (CLKINVX40M)                                      0.19     200.54 r
+  RiscV/test_se (RV32I_pipelined_test_1)                  0.00     200.54 r
+  RiscV/U84/Y (CLKINVX40M)                                0.08     200.62 f
+  RiscV/U83/Y (CLKINVX40M)                                0.18     200.80 r
+  RiscV/register_file/test_se (Reg_file_test_1)           0.00     200.80 r
+  RiscV/register_file/U130/Y (CLKBUFX24M)                 0.17     200.97 r
+  RiscV/register_file/U126/Y (CLKBUFX40M)                 0.12     201.08 r
+  RiscV/register_file/U95/Y (CLKBUFX40M)                  0.11     201.19 r
+  RiscV/register_file/U73/Y (CLKBUFX32M)                  0.11     201.31 r
+  RiscV/register_file/Registers_reg[0][3]/SE (SDFFNHX1M)
+                                                          0.00     201.31 r
+  data arrival time                                                201.31
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[0][3]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.24     499.56
+  data required time                                               499.56
+  --------------------------------------------------------------------------
+  data required time                                               499.56
+  data arrival time                                               -201.31
+  --------------------------------------------------------------------------
+  slack (MET)                                                      298.26
+
+
+  Startpoint: scan_en (input port clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[0][2]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: INREG
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                  200.00     200.00 r
+  scan_en (in)                                            0.24     200.24 r
+  U77/Y (CLKINVX40M)                                      0.10     200.34 f
+  U76/Y (CLKINVX40M)                                      0.19     200.54 r
+  RiscV/test_se (RV32I_pipelined_test_1)                  0.00     200.54 r
+  RiscV/U84/Y (CLKINVX40M)                                0.08     200.62 f
+  RiscV/U83/Y (CLKINVX40M)                                0.18     200.80 r
+  RiscV/register_file/test_se (Reg_file_test_1)           0.00     200.80 r
+  RiscV/register_file/U130/Y (CLKBUFX24M)                 0.17     200.97 r
+  RiscV/register_file/U126/Y (CLKBUFX40M)                 0.12     201.08 r
+  RiscV/register_file/U95/Y (CLKBUFX40M)                  0.11     201.19 r
+  RiscV/register_file/U74/Y (CLKBUFX32M)                  0.11     201.31 r
+  RiscV/register_file/Registers_reg[0][2]/SE (SDFFNHX1M)
+                                                          0.00     201.31 r
+  data arrival time                                                201.31
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[0][2]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.24     499.56
+  data required time                                               499.56
+  --------------------------------------------------------------------------
+  data required time                                               499.56
+  data arrival time                                               -201.31
+  --------------------------------------------------------------------------
+  slack (MET)                                                      298.26
+
+
+  Startpoint: scan_en (input port clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[0][1]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: INREG
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                  200.00     200.00 r
+  scan_en (in)                                            0.24     200.24 r
+  U77/Y (CLKINVX40M)                                      0.10     200.34 f
+  U76/Y (CLKINVX40M)                                      0.19     200.54 r
+  RiscV/test_se (RV32I_pipelined_test_1)                  0.00     200.54 r
+  RiscV/U84/Y (CLKINVX40M)                                0.08     200.62 f
+  RiscV/U83/Y (CLKINVX40M)                                0.18     200.80 r
+  RiscV/register_file/test_se (Reg_file_test_1)           0.00     200.80 r
+  RiscV/register_file/U130/Y (CLKBUFX24M)                 0.17     200.97 r
+  RiscV/register_file/U126/Y (CLKBUFX40M)                 0.12     201.08 r
+  RiscV/register_file/U95/Y (CLKBUFX40M)                  0.11     201.19 r
+  RiscV/register_file/U74/Y (CLKBUFX32M)                  0.11     201.31 r
+  RiscV/register_file/Registers_reg[0][1]/SE (SDFFNHX1M)
+                                                          0.00     201.31 r
+  data arrival time                                                201.31
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[0][1]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.24     499.56
+  data required time                                               499.56
+  --------------------------------------------------------------------------
+  data required time                                               499.56
+  data arrival time                                               -201.31
+  --------------------------------------------------------------------------
+  slack (MET)                                                      298.26
+
+
+  Startpoint: scan_en (input port clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[0][0]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: INREG
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                  200.00     200.00 r
+  scan_en (in)                                            0.24     200.24 r
+  U77/Y (CLKINVX40M)                                      0.10     200.34 f
+  U76/Y (CLKINVX40M)                                      0.19     200.54 r
+  RiscV/test_se (RV32I_pipelined_test_1)                  0.00     200.54 r
+  RiscV/U84/Y (CLKINVX40M)                                0.08     200.62 f
+  RiscV/U83/Y (CLKINVX40M)                                0.18     200.80 r
+  RiscV/register_file/test_se (Reg_file_test_1)           0.00     200.80 r
+  RiscV/register_file/U129/Y (CLKBUFX24M)                 0.17     200.97 r
+  RiscV/register_file/U127/Y (CLKBUFX40M)                 0.12     201.08 r
+  RiscV/register_file/U94/Y (CLKBUFX40M)                  0.11     201.19 r
+  RiscV/register_file/U75/Y (CLKBUFX32M)                  0.11     201.31 r
+  RiscV/register_file/Registers_reg[0][0]/SE (SDFFNHX1M)
+                                                          0.00     201.31 r
+  data arrival time                                                201.31
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[0][0]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.24     499.56
+  data required time                                               499.56
+  --------------------------------------------------------------------------
+  data required time                                               499.56
+  data arrival time                                               -201.31
+  --------------------------------------------------------------------------
+  slack (MET)                                                      298.26
+
+
+  Startpoint: scan_en (input port clocked by DFTCLK)
+  Endpoint: RiscV/register_file/Registers_reg[0][9]
+            (falling edge-triggered flip-flop clocked by DFTCLK)
+  Path Group: INREG
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                  200.00     200.00 r
+  scan_en (in)                                            0.24     200.24 r
+  U77/Y (CLKINVX40M)                                      0.10     200.34 f
+  U76/Y (CLKINVX40M)                                      0.19     200.54 r
+  RiscV/test_se (RV32I_pipelined_test_1)                  0.00     200.54 r
+  RiscV/U84/Y (CLKINVX40M)                                0.08     200.62 f
+  RiscV/U83/Y (CLKINVX40M)                                0.18     200.80 r
+  RiscV/register_file/test_se (Reg_file_test_1)           0.00     200.80 r
+  RiscV/register_file/U130/Y (CLKBUFX24M)                 0.17     200.97 r
+  RiscV/register_file/U126/Y (CLKBUFX40M)                 0.12     201.08 r
+  RiscV/register_file/U96/Y (CLKBUFX40M)                  0.11     201.19 r
+  RiscV/register_file/U71/Y (CLKBUFX32M)                  0.11     201.31 r
+  RiscV/register_file/Registers_reg[0][9]/SE (SDFFNHX1M)
+                                                          0.00     201.31 r
+  data arrival time                                                201.31
+
+  clock DFTCLK (fall edge)                              500.00     500.00
+  clock network delay (ideal)                             0.00     500.00
+  clock uncertainty                                      -0.20     499.80
+  RiscV/register_file/Registers_reg[0][9]/CKN (SDFFNHX1M)
+                                                          0.00     499.80 f
+  library setup time                                     -0.24     499.56
+  data required time                                               499.56
+  --------------------------------------------------------------------------
+  data required time                                               499.56
+  data arrival time                                               -201.31
+  --------------------------------------------------------------------------
+  slack (MET)                                                      298.26
+
+
+  Startpoint: AHB_Master_A_Interface_block/HWDATA_reg[21]
+              (rising edge-triggered flip-flop clocked by DFTCLK)
+  Endpoint: scan_out (output port clocked by DFTCLK)
+  Path Group: REGOUT
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock DFTCLK (rise edge)                                0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  AHB_Master_A_Interface_block/HWDATA_reg[21]/CK (SDFFRHQX8M)
+                                                          0.00 #     0.00 r
+  AHB_Master_A_Interface_block/HWDATA_reg[21]/Q (SDFFRHQX8M)
+                                                          1.09       1.09 r
+  AHB_Master_A_Interface_block/HWDATA[21] (AHB_lite_master_test_0)
+                                                          0.00       1.09 r
+  scan_out (out)                                          0.00       1.09 r
+  data arrival time                                                  1.09
+
+  clock DFTCLK (rise edge)                             1000.00    1000.00
+  clock network delay (ideal)                             0.00    1000.00
+  clock uncertainty                                      -0.20     999.80
+  output external delay                                -200.00     799.80
+  data required time                                               799.80
+  --------------------------------------------------------------------------
+  data required time                                               799.80
+  data arrival time                                                 -1.09
+  --------------------------------------------------------------------------
+  slack (MET)                                                      798.71
+
+
+1

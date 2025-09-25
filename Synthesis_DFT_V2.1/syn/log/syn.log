@@ -1,0 +1,1598 @@
+                                        
+                           Design Compiler Graphical 
+                                 DC Ultra (TM)
+                                  DFTMAX (TM)
+                              Power Compiler (TM)
+                                 DesignWare (R)
+                                 DC Expert (TM)
+                               Design Vision (TM)
+                               HDL Compiler (TM)
+                               VHDL Compiler (TM)
+                                  DFT Compiler
+                               Design Compiler(R)
+                                        
+                 Version K-2015.06 for linux64 - May 28, 2015 
+                                        
+                    Copyright (c) 1988 - 2015 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+Initializing...
+Initializing gui preferences from file  /home/IC/.synopsys_dv_prefs.tcl
+########################### Define Top Module ############################
+set top_module AHB_multimaster
+AHB_multimaster
+##################### Define Working Library Directory ######################
+define_design_lib work -path ./work
+1
+############################# Formality Setup File ##########################
+set_svf AHB_multimaster.svf
+1
+################## Design Compiler Library Files #setup ######################
+puts "###########################################"
+###########################################
+puts "#      #setting Design Libraries          #"
+#      #setting Design Libraries          #
+puts "###########################################"
+###########################################
+#Add the path of the libraries and RTL files to the search_path variable
+set PROJECT_PATH /home/IC/Si-vision/Project-AHB/Extended_Project
+/home/IC/Si-vision/Project-AHB/Extended_Project
+#lappend search_path $LIB_PATH/synopsys
+lappend search_path $PROJECT_PATH/src
+. /opt/Synopsys/Synplify2015/libraries/syn /opt/Synopsys/Synplify2015/minpower/syn /opt/Synopsys/Synplify2015/dw/syn_ver /opt/Synopsys/Synplify2015/dw/sim_ver /home/IC/Si-vision/Project-AHB/Extended_Project/src
+lappend search_path $PROJECT_PATH/src/RV32I_pipelined
+. /opt/Synopsys/Synplify2015/libraries/syn /opt/Synopsys/Synplify2015/minpower/syn /opt/Synopsys/Synplify2015/dw/syn_ver /opt/Synopsys/Synplify2015/dw/sim_ver /home/IC/Si-vision/Project-AHB/Extended_Project/src /home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined
+lappend search_path $PROJECT_PATH/std_cells
+. /opt/Synopsys/Synplify2015/libraries/syn /opt/Synopsys/Synplify2015/minpower/syn /opt/Synopsys/Synplify2015/dw/syn_ver /opt/Synopsys/Synplify2015/dw/sim_ver /home/IC/Si-vision/Project-AHB/Extended_Project/src /home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined /home/IC/Si-vision/Project-AHB/Extended_Project/std_cells
+set SSLIB "scmetro_tsmc_cl013g_rvt_ss_1p08v_125c.db"
+scmetro_tsmc_cl013g_rvt_ss_1p08v_125c.db
+set TTLIB "scmetro_tsmc_cl013g_rvt_tt_1p2v_25c.db"
+scmetro_tsmc_cl013g_rvt_tt_1p2v_25c.db
+set FFLIB "scmetro_tsmc_cl013g_rvt_ff_1p32v_m40c.db"
+scmetro_tsmc_cl013g_rvt_ff_1p32v_m40c.db
+## Standard Cell libraries 
+set target_library [list $SSLIB $TTLIB $FFLIB]
+scmetro_tsmc_cl013g_rvt_ss_1p08v_125c.db scmetro_tsmc_cl013g_rvt_tt_1p2v_25c.db scmetro_tsmc_cl013g_rvt_ff_1p32v_m40c.db
+## Standard Cell & Hard Macros libraries 
+set link_library [list * $SSLIB $TTLIB $FFLIB]  
+* scmetro_tsmc_cl013g_rvt_ss_1p08v_125c.db scmetro_tsmc_cl013g_rvt_tt_1p2v_25c.db scmetro_tsmc_cl013g_rvt_ff_1p32v_m40c.db
+######################## Reading RTL Files #################################
+puts "###########################################"
+###########################################
+puts "#             Reading RTL Files           #"
+#             Reading RTL Files           #
+puts "###########################################"
+###########################################
+set file_format sverilog
+sverilog
+read_file -format $file_format AHB_arbiter.sv
+Loading db file '/home/IC/Si-vision/Project-AHB/Extended_Project/std_cells/scmetro_tsmc_cl013g_rvt_ss_1p08v_125c.db'
+Loading db file '/home/IC/Si-vision/Project-AHB/Extended_Project/std_cells/scmetro_tsmc_cl013g_rvt_tt_1p2v_25c.db'
+Loading db file '/home/IC/Si-vision/Project-AHB/Extended_Project/std_cells/scmetro_tsmc_cl013g_rvt_ff_1p32v_m40c.db'
+Loading db file '/opt/Synopsys/Synplify2015/libraries/syn/gtech.db'
+Loading db file '/opt/Synopsys/Synplify2015/libraries/syn/standard.sldb'
+  Loading link library 'scmetro_tsmc_cl013g_rvt_ss_1p08v_125c'
+  Loading link library 'scmetro_tsmc_cl013g_rvt_tt_1p2v_25c'
+  Loading link library 'scmetro_tsmc_cl013g_rvt_ff_1p32v_m40c'
+  Loading link library 'gtech'
+Loading sverilog file '/home/IC/Si-vision/Project-AHB/Extended_Project/src/AHB_arbiter.sv'
+Detecting input file type automatically (-rtl or -netlist).
+Reading with Presto HDL Compiler (equivalent to -rtl option).
+Running PRESTO HDLC
+Compiling source file /home/IC/Si-vision/Project-AHB/Extended_Project/src/AHB_arbiter.sv
+Presto compilation completed successfully.
+Current design is now '/home/IC/Si-vision/Project-AHB/Extended_Project/src/AHB_arbiter.db:AHB_arbiter'
+Loaded 1 design.
+Current design is 'AHB_arbiter'.
+AHB_arbiter
+read_file -format $file_format AHB_lite_master.sv
+Loading sverilog file '/home/IC/Si-vision/Project-AHB/Extended_Project/src/AHB_lite_master.sv'
+Detecting input file type automatically (-rtl or -netlist).
+Reading with Presto HDL Compiler (equivalent to -rtl option).
+Running PRESTO HDLC
+Compiling source file /home/IC/Si-vision/Project-AHB/Extended_Project/src/AHB_lite_master.sv
+Warning:  /home/IC/Si-vision/Project-AHB/Extended_Project/src/AHB_lite_master.sv:64: DEFAULT branch of CASE statement cannot be reached. (ELAB-311)
+
+Statistics for case statements in always block at line 62 in file
+	'/home/IC/Si-vision/Project-AHB/Extended_Project/src/AHB_lite_master.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            64            |    auto/auto     |
+===============================================
+
+Statistics for case statements in always block at line 88 in file
+	'/home/IC/Si-vision/Project-AHB/Extended_Project/src/AHB_lite_master.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            89            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine AHB_lite_master line 52 in file
+		'/home/IC/Si-vision/Project-AHB/Extended_Project/src/AHB_lite_master.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|       cs_reg        | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine AHB_lite_master line 100 in file
+		'/home/IC/Si-vision/Project-AHB/Extended_Project/src/AHB_lite_master.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|      count_reg      | Flip-flop |   5   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     HWDATA_reg      | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine AHB_lite_master line 122 in file
+		'/home/IC/Si-vision/Project-AHB/Extended_Project/src/AHB_lite_master.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|   HWDATA_reg_reg    | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      HADDR_reg      | Flip-flop |   4   |  Y  | N  | N  | Y  | N  | N  | N  |
+|      HADDR_reg      | Flip-flop |  28   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     HWRITE_reg      | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|      HSIZE_reg      | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     HTRANS_reg      | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     HBURST_reg      | Flip-flop |   3   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Current design is now '/home/IC/Si-vision/Project-AHB/Extended_Project/src/AHB_lite_master.db:AHB_lite_master'
+Loaded 1 design.
+Current design is 'AHB_lite_master'.
+AHB_lite_master
+read_file -format $file_format AHB_multimaster.sv
+Loading sverilog file '/home/IC/Si-vision/Project-AHB/Extended_Project/src/AHB_multimaster.sv'
+Detecting input file type automatically (-rtl or -netlist).
+Reading with Presto HDL Compiler (equivalent to -rtl option).
+Running PRESTO HDLC
+Compiling source file /home/IC/Si-vision/Project-AHB/Extended_Project/src/AHB_multimaster.sv
+Presto compilation completed successfully.
+Current design is now '/home/IC/Si-vision/Project-AHB/Extended_Project/src/AHB_multimaster.db:AHB_multimaster'
+Loaded 1 design.
+Current design is 'AHB_multimaster'.
+AHB_multimaster
+read_file -format $file_format AHB_slave_if.sv
+Loading sverilog file '/home/IC/Si-vision/Project-AHB/Extended_Project/src/AHB_slave_if.sv'
+Detecting input file type automatically (-rtl or -netlist).
+Reading with Presto HDL Compiler (equivalent to -rtl option).
+Running PRESTO HDLC
+Compiling source file /home/IC/Si-vision/Project-AHB/Extended_Project/src/AHB_slave_if.sv
+Warning:  /home/IC/Si-vision/Project-AHB/Extended_Project/src/AHB_slave_if.sv:77: DEFAULT branch of CASE statement cannot be reached. (ELAB-311)
+Warning:  /home/IC/Si-vision/Project-AHB/Extended_Project/src/AHB_slave_if.sv:86: DEFAULT branch of CASE statement cannot be reached. (ELAB-311)
+Warning:  /home/IC/Si-vision/Project-AHB/Extended_Project/src/AHB_slave_if.sv:95: DEFAULT branch of CASE statement cannot be reached. (ELAB-311)
+Warning:  /home/IC/Si-vision/Project-AHB/Extended_Project/src/AHB_slave_if.sv:104: DEFAULT branch of CASE statement cannot be reached. (ELAB-311)
+Warning:  /home/IC/Si-vision/Project-AHB/Extended_Project/src/AHB_slave_if.sv:75: DEFAULT branch of CASE statement cannot be reached. (ELAB-311)
+Warning:  /home/IC/Si-vision/Project-AHB/Extended_Project/src/AHB_slave_if.sv:122: DEFAULT branch of CASE statement cannot be reached. (ELAB-311)
+
+Statistics for case statements in always block at line 74 in file
+	'/home/IC/Si-vision/Project-AHB/Extended_Project/src/AHB_slave_if.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            75            |    auto/auto     |
+|            77            |    auto/auto     |
+|            86            |    auto/auto     |
+|            95            |    auto/auto     |
+|           104            |    auto/auto     |
+===============================================
+
+Statistics for case statements in always block at line 120 in file
+	'/home/IC/Si-vision/Project-AHB/Extended_Project/src/AHB_slave_if.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|           122            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine AHB_slave_if line 45 in file
+		'/home/IC/Si-vision/Project-AHB/Extended_Project/src/AHB_slave_if.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|   HSEL_P_reg_reg    | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|    HADDR_reg_reg    | Flip-flop |   4   |  Y  | N  | N  | Y  | N  | N  | N  |
+|    HADDR_reg_reg    | Flip-flop |  28   |  Y  | N  | Y  | N  | N  | N  | N  |
+|   HWRITE_reg_reg    | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|    HSIZE_reg_reg    | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+|   HTRANS_reg_reg    | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine AHB_slave_if line 64 in file
+		'/home/IC/Si-vision/Project-AHB/Extended_Project/src/AHB_slave_if.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|       cs_reg        | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Current design is now '/home/IC/Si-vision/Project-AHB/Extended_Project/src/AHB_slave_if.db:AHB_slave_if'
+Loaded 1 design.
+Current design is 'AHB_slave_if'.
+AHB_slave_if
+read_file -format $file_format Decoder.sv
+Loading sverilog file '/home/IC/Si-vision/Project-AHB/Extended_Project/src/Decoder.sv'
+Detecting input file type automatically (-rtl or -netlist).
+Reading with Presto HDL Compiler (equivalent to -rtl option).
+Running PRESTO HDLC
+Compiling source file /home/IC/Si-vision/Project-AHB/Extended_Project/src/Decoder.sv
+Presto compilation completed successfully.
+Current design is now '/home/IC/Si-vision/Project-AHB/Extended_Project/src/Decoder.db:Decoder'
+Loaded 1 design.
+Current design is 'Decoder'.
+Decoder
+read_file -format $file_format GPIO.sv
+Loading sverilog file '/home/IC/Si-vision/Project-AHB/Extended_Project/src/GPIO.sv'
+Detecting input file type automatically (-rtl or -netlist).
+Reading with Presto HDL Compiler (equivalent to -rtl option).
+Running PRESTO HDLC
+Compiling source file /home/IC/Si-vision/Project-AHB/Extended_Project/src/GPIO.sv
+
+Statistics for case statements in always block at line 26 in file
+	'/home/IC/Si-vision/Project-AHB/Extended_Project/src/GPIO.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            33            |    auto/auto     |
+===============================================
+
+Statistics for case statements in always block at line 43 in file
+	'/home/IC/Si-vision/Project-AHB/Extended_Project/src/GPIO.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            46            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine GPIO line 26 in file
+		'/home/IC/Si-vision/Project-AHB/Extended_Project/src/GPIO.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+| GPIO_out_portD_reg  | Flip-flop |   8   |  Y  | N  | Y  | N  | N  | N  | N  |
+| GPIO_out_portA_reg  | Flip-flop |   8   |  Y  | N  | Y  | N  | N  | N  | N  |
+| GPIO_out_portB_reg  | Flip-flop |   8   |  Y  | N  | Y  | N  | N  | N  | N  |
+| GPIO_out_portC_reg  | Flip-flop |   8   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine GPIO line 57 in file
+		'/home/IC/Si-vision/Project-AHB/Extended_Project/src/GPIO.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|      check_reg      | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Current design is now '/home/IC/Si-vision/Project-AHB/Extended_Project/src/GPIO.db:GPIO'
+Loaded 1 design.
+Current design is 'GPIO'.
+GPIO
+read_file -format $file_format Multiplexor_2to1.sv
+Loading sverilog file '/home/IC/Si-vision/Project-AHB/Extended_Project/src/Multiplexor_2to1.sv'
+Detecting input file type automatically (-rtl or -netlist).
+Reading with Presto HDL Compiler (equivalent to -rtl option).
+Running PRESTO HDLC
+Compiling source file /home/IC/Si-vision/Project-AHB/Extended_Project/src/Multiplexor_2to1.sv
+Presto compilation completed successfully.
+Current design is now '/home/IC/Si-vision/Project-AHB/Extended_Project/src/Multiplexor_2to1.db:Multiplexor_2to1'
+Loaded 1 design.
+Current design is 'Multiplexor_2to1'.
+Multiplexor_2to1
+read_file -format $file_format Mux.sv
+Loading sverilog file '/home/IC/Si-vision/Project-AHB/Extended_Project/src/Mux.sv'
+Detecting input file type automatically (-rtl or -netlist).
+Reading with Presto HDL Compiler (equivalent to -rtl option).
+Running PRESTO HDLC
+Compiling source file /home/IC/Si-vision/Project-AHB/Extended_Project/src/Mux.sv
+
+Inferred memory devices in process
+	in routine Mux line 63 in file
+		'/home/IC/Si-vision/Project-AHB/Extended_Project/src/Mux.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|  HREADY_B_reg_reg   | Flip-flop |   1   |  N  | N  | N  | Y  | N  | N  | N  |
+|   HSEL_G_A_r_reg    | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|   HSEL_T_A_r_reg    | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|   HSEL_R_A_r_reg    | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|   HSEL_G_A_r1_reg   | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|   HSEL_T_A_r1_reg   | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|   HSEL_R_A_r1_reg   | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|   HSEL_G_B_r_reg    | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|   HSEL_T_B_r_reg    | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|   HSEL_R_B_r_reg    | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|   HSEL_G_B_r1_reg   | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|   HSEL_T_B_r1_reg   | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|   HSEL_R_B_r1_reg   | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|  HRDATA_G_A_r_reg   | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|  HRDATA_T_A_r_reg   | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|  HRDATA_R_A_r_reg   | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|  HRDATA_G_B_r_reg   | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|  HRDATA_T_B_r_reg   | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|  HRDATA_R_B_r_reg   | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|  HREADY_A_reg_reg   | Flip-flop |   1   |  N  | N  | N  | Y  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Current design is now '/home/IC/Si-vision/Project-AHB/Extended_Project/src/Mux.db:Mux'
+Loaded 1 design.
+Current design is 'Mux'.
+Mux
+read_file -format $file_format Register_File.sv
+Loading sverilog file '/home/IC/Si-vision/Project-AHB/Extended_Project/src/Register_File.sv'
+Detecting input file type automatically (-rtl or -netlist).
+Reading with Presto HDL Compiler (equivalent to -rtl option).
+Running PRESTO HDLC
+Compiling source file /home/IC/Si-vision/Project-AHB/Extended_Project/src/Register_File.sv
+Warning:  /home/IC/Si-vision/Project-AHB/Extended_Project/src/Register_File.sv:39: signed to unsigned conversion occurs. (VER-318)
+Warning:  /home/IC/Si-vision/Project-AHB/Extended_Project/src/Register_File.sv:40: signed to unsigned conversion occurs. (VER-318)
+
+Statistics for case statements in always block at line 59 in file
+	'/home/IC/Si-vision/Project-AHB/Extended_Project/src/Register_File.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            64            |    auto/auto     |
+===============================================
+
+Statistics for case statements in always block at line 82 in file
+	'/home/IC/Si-vision/Project-AHB/Extended_Project/src/Register_File.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            86            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine Register_File line 48 in file
+		'/home/IC/Si-vision/Project-AHB/Extended_Project/src/Register_File.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|      check_reg      | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine Register_File line 59 in file
+		'/home/IC/Si-vision/Project-AHB/Extended_Project/src/Register_File.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|    Reg_file_reg     | Flip-flop |  256  |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Statistics for MUX_OPs
+===========================================================
+| block name/line  | Inputs | Outputs | # sel inputs | MB |
+===========================================================
+| Register_File/87 |   32   |    8    |      5       | N  |
+| Register_File/88 |   32   |    8    |      5       | N  |
+| Register_File/90 |   32   |    8    |      5       | N  |
+| Register_File/90 |   32   |    8    |      5       | N  |
+===========================================================
+Presto compilation completed successfully.
+Current design is now '/home/IC/Si-vision/Project-AHB/Extended_Project/src/Register_File.db:Register_File'
+Loaded 1 design.
+Current design is 'Register_File'.
+Register_File
+read_file -format $file_format Rst_sync.sv
+Loading sverilog file '/home/IC/Si-vision/Project-AHB/Extended_Project/src/Rst_sync.sv'
+Detecting input file type automatically (-rtl or -netlist).
+Reading with Presto HDL Compiler (equivalent to -rtl option).
+Running PRESTO HDLC
+Compiling source file /home/IC/Si-vision/Project-AHB/Extended_Project/src/Rst_sync.sv
+
+Inferred memory devices in process
+	in routine Rst_sync line 9 in file
+		'/home/IC/Si-vision/Project-AHB/Extended_Project/src/Rst_sync.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|   sync_rst_n_reg    | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|       Q1_reg        | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Current design is now '/home/IC/Si-vision/Project-AHB/Extended_Project/src/Rst_sync.db:Rst_sync'
+Loaded 1 design.
+Current design is 'Rst_sync'.
+Rst_sync
+read_file -format $file_format Timer.sv
+Loading sverilog file '/home/IC/Si-vision/Project-AHB/Extended_Project/src/Timer.sv'
+Detecting input file type automatically (-rtl or -netlist).
+Reading with Presto HDL Compiler (equivalent to -rtl option).
+Running PRESTO HDLC
+Compiling source file /home/IC/Si-vision/Project-AHB/Extended_Project/src/Timer.sv
+Warning:  /home/IC/Si-vision/Project-AHB/Extended_Project/src/Timer.sv:98: DEFAULT branch of CASE statement cannot be reached. (ELAB-311)
+
+Statistics for case statements in always block at line 36 in file
+	'/home/IC/Si-vision/Project-AHB/Extended_Project/src/Timer.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            45            |     no/auto      |
+|            53            |     no/auto      |
+===============================================
+
+Statistics for case statements in always block at line 95 in file
+	'/home/IC/Si-vision/Project-AHB/Extended_Project/src/Timer.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            98            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine Timer line 36 in file
+		'/home/IC/Si-vision/Project-AHB/Extended_Project/src/Timer.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|       dir_reg       | Flip-flop |   1   |  N  | N  | N  | Y  | N  | N  | N  |
+|   counter_reg_reg   | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|   reload_reg_reg    | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      mode_reg       | Flip-flop |   3   |  Y  | N  | Y  | N  | N  | N  | N  |
+|   finish_flag_reg   | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine Timer line 109 in file
+		'/home/IC/Si-vision/Project-AHB/Extended_Project/src/Timer.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|      check_reg      | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Current design is now '/home/IC/Si-vision/Project-AHB/Extended_Project/src/Timer.db:Timer'
+Loaded 1 design.
+Current design is 'Timer'.
+Timer
+read_file -format $file_format ALU.sv
+Loading sverilog file '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/ALU.sv'
+Detecting input file type automatically (-rtl or -netlist).
+Reading with Presto HDL Compiler (equivalent to -rtl option).
+Running PRESTO HDLC
+Compiling source file /home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/ALU.sv
+Warning:  /home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/ALU.sv:16: unsigned to signed assignment occurs. (VER-318)
+Warning:  /home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/ALU.sv:17: unsigned to signed assignment occurs. (VER-318)
+
+Statistics for case statements in always block at line 10 in file
+	'/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/ALU.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            12            |    auto/auto     |
+===============================================
+Presto compilation completed successfully.
+Current design is now '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/ALU.db:ALU'
+Loaded 1 design.
+Current design is 'ALU'.
+ALU
+read_file -format $file_format Control_unit.sv
+Loading sverilog file '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Control_unit.sv'
+Detecting input file type automatically (-rtl or -netlist).
+Reading with Presto HDL Compiler (equivalent to -rtl option).
+Running PRESTO HDLC
+Compiling source file /home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Control_unit.sv
+
+Statistics for case statements in always block at line 13 in file
+	'/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Control_unit.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            14            |    auto/auto     |
+===============================================
+
+Statistics for case statements in always block at line 88 in file
+	'/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Control_unit.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            89            |    auto/auto     |
+|            93            |    auto/auto     |
+===============================================
+Presto compilation completed successfully.
+Current design is now '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Control_Unit.db:Control_Unit'
+Loaded 1 design.
+Current design is 'Control_Unit'.
+Control_Unit
+read_file -format $file_format Data_mem.sv
+Loading sverilog file '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Data_mem.sv'
+Detecting input file type automatically (-rtl or -netlist).
+Reading with Presto HDL Compiler (equivalent to -rtl option).
+Running PRESTO HDLC
+Compiling source file /home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Data_mem.sv
+
+Inferred memory devices in process
+	in routine Data_Mem line 35 in file
+		'/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Data_mem.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|   Data_memory_reg   | Flip-flop | 8192  |  Y  | N  | N  | N  | N  | N  | N  |
+|   AHB_address_reg   | Flip-flop |  64   |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine Data_Mem line 90 in file
+		'/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Data_mem.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|      first_reg      | Flip-flop |   1   |  N  | N  | N  | Y  | N  | N  | N  |
+|      count_reg      | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      flag_reg       | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Statistics for MUX_OPs
+===========================================================
+| block name/line  | Inputs | Outputs | # sel inputs | MB |
+===========================================================
+|   Data_Mem/78    |  256   |   32    |      8       | N  |
+===========================================================
+Presto compilation completed successfully.
+Current design is now '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Data_Mem.db:Data_Mem'
+Loaded 1 design.
+Current design is 'Data_Mem'.
+Data_Mem
+read_file -format $file_format Decode_register.sv
+Loading sverilog file '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Decode_register.sv'
+Detecting input file type automatically (-rtl or -netlist).
+Reading with Presto HDL Compiler (equivalent to -rtl option).
+Running PRESTO HDLC
+Compiling source file /home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Decode_register.sv
+
+Inferred memory devices in process
+	in routine Decode_register line 15 in file
+		'/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Decode_register.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|    PC_plus4D_reg    | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     InstrD_reg      | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       PCD_reg       | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Current design is now '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Decode_register.db:Decode_register'
+Loaded 1 design.
+Current design is 'Decode_register'.
+Decode_register
+read_file -format $file_format Execute_register.sv
+Loading sverilog file '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Execute_register.sv'
+Detecting input file type automatically (-rtl or -netlist).
+Reading with Presto HDL Compiler (equivalent to -rtl option).
+Running PRESTO HDLC
+Compiling source file /home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Execute_register.sv
+
+Inferred memory devices in process
+	in routine Execute_register line 36 in file
+		'/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Execute_register.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|       RdE_reg       | Flip-flop |   5   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    MemWriteE_reg    | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|    RegWriteE_reg    | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|     ALUSrcE_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|      JumpE_reg      | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|     BranchE_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|   ResultSrcE_reg    | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+|   ALUControlE_reg   | Flip-flop |   3   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      RD1E_reg       | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      RD2E_reg       | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       PCE_reg       | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    PC_plus4E_reg    | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     ImmExtE_reg     | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      RS1E_reg       | Flip-flop |   5   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      RS2E_reg       | Flip-flop |   5   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Current design is now '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Execute_register.db:Execute_register'
+Loaded 1 design.
+Current design is 'Execute_register'.
+Execute_register
+read_file -format $file_format Hazard_unit.sv
+Loading sverilog file '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Hazard_unit.sv'
+Detecting input file type automatically (-rtl or -netlist).
+Reading with Presto HDL Compiler (equivalent to -rtl option).
+Running PRESTO HDLC
+Compiling source file /home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Hazard_unit.sv
+Presto compilation completed successfully.
+Current design is now '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Hazard_unit.db:Hazard_unit'
+Loaded 1 design.
+Current design is 'Hazard_unit'.
+Hazard_unit
+read_file -format $file_format Instruction_mem.sv
+Loading sverilog file '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Instruction_mem.sv'
+Detecting input file type automatically (-rtl or -netlist).
+Reading with Presto HDL Compiler (equivalent to -rtl option).
+Running PRESTO HDLC
+Compiling source file /home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Instruction_mem.sv
+Warning:  /home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Instruction_mem.sv:16: The statements in initial blocks are ignored. (VER-281)
+
+Inferred memory devices in process
+	in routine instruction_mem line 18 in file
+		'/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Instruction_mem.sv'.
+==================================================================================
+|     Register Name      |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+==================================================================================
+| instruction_memory_reg | Flip-flop | 8192  |  Y  | N  | N  | N  | N  | N  | N  |
+==================================================================================
+Statistics for MUX_OPs
+=============================================================
+|  block name/line   | Inputs | Outputs | # sel inputs | MB |
+=============================================================
+| instruction_mem/22 |  256   |   32    |      8       | N  |
+=============================================================
+Presto compilation completed successfully.
+Current design is now '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/instruction_mem.db:instruction_mem'
+Loaded 1 design.
+Current design is 'instruction_mem'.
+instruction_mem
+read_file -format $file_format Memory_register.sv
+Loading sverilog file '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Memory_register.sv'
+Detecting input file type automatically (-rtl or -netlist).
+Reading with Presto HDL Compiler (equivalent to -rtl option).
+Running PRESTO HDLC
+Compiling source file /home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Memory_register.sv
+
+Inferred memory devices in process
+	in routine Memory_register line 20 in file
+		'/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Memory_register.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|       RdM_reg       | Flip-flop |   5   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    MemWriteM_reg    | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|    RegWriteM_reg    | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|   ResultSrcM_reg    | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+|   ALUResultM_reg    | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|   WriteDataM_reg    | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    PC_plus4M_reg    | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Current design is now '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Memory_register.db:Memory_register'
+Loaded 1 design.
+Current design is 'Memory_register'.
+Memory_register
+read_file -format $file_format Mux_2to1.sv
+Loading sverilog file '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Mux_2to1.sv'
+Detecting input file type automatically (-rtl or -netlist).
+Reading with Presto HDL Compiler (equivalent to -rtl option).
+Running PRESTO HDLC
+Compiling source file /home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Mux_2to1.sv
+Presto compilation completed successfully.
+Current design is now '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Mux_2to1.db:Mux_2to1'
+Loaded 1 design.
+Current design is 'Mux_2to1'.
+Mux_2to1
+read_file -format $file_format Mux_3to1.sv
+Loading sverilog file '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Mux_3to1.sv'
+Detecting input file type automatically (-rtl or -netlist).
+Reading with Presto HDL Compiler (equivalent to -rtl option).
+Running PRESTO HDLC
+Compiling source file /home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Mux_3to1.sv
+
+Statistics for case statements in always block at line 12 in file
+	'/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Mux_3to1.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            13            |    auto/auto     |
+===============================================
+Presto compilation completed successfully.
+Current design is now '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Mux_3to1.db:Mux_3to1'
+Loaded 1 design.
+Current design is 'Mux_3to1'.
+Mux_3to1
+read_file -format $file_format PC.sv
+Loading sverilog file '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/PC.sv'
+Detecting input file type automatically (-rtl or -netlist).
+Reading with Presto HDL Compiler (equivalent to -rtl option).
+Running PRESTO HDLC
+Compiling source file /home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/PC.sv
+
+Inferred memory devices in process
+	in routine Program_counter line 10 in file
+		'/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/PC.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|       PC_reg        | Flip-flop |  32   |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Current design is now '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Program_counter.db:Program_counter'
+Loaded 1 design.
+Current design is 'Program_counter'.
+Program_counter
+read_file -format $file_format PC_Adder.sv
+Loading sverilog file '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/PC_Adder.sv'
+Detecting input file type automatically (-rtl or -netlist).
+Reading with Presto HDL Compiler (equivalent to -rtl option).
+Running PRESTO HDLC
+Compiling source file /home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/PC_Adder.sv
+Presto compilation completed successfully.
+Current design is now '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/PC_Adder.db:PC_Adder'
+Loaded 1 design.
+Current design is 'PC_Adder'.
+PC_Adder
+read_file -format $file_format PC_increment.sv
+Loading sverilog file '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/PC_increment.sv'
+Detecting input file type automatically (-rtl or -netlist).
+Reading with Presto HDL Compiler (equivalent to -rtl option).
+Running PRESTO HDLC
+Compiling source file /home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/PC_increment.sv
+Presto compilation completed successfully.
+Current design is now '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/PC_increment.db:PC_increment'
+Loaded 1 design.
+Current design is 'PC_increment'.
+PC_increment
+read_file -format $file_format Reg_file.sv
+Loading sverilog file '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Reg_file.sv'
+Detecting input file type automatically (-rtl or -netlist).
+Reading with Presto HDL Compiler (equivalent to -rtl option).
+Running PRESTO HDLC
+Compiling source file /home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Reg_file.sv
+Warning:  /home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Reg_file.sv:19: The statements in initial blocks are ignored. (VER-281)
+
+Inferred memory devices in process
+	in routine Reg_file line 22 in file
+		'/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Reg_file.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|    Registers_reg    | Flip-flop | 1024  |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+Statistics for MUX_OPs
+===========================================================
+| block name/line  | Inputs | Outputs | # sel inputs | MB |
+===========================================================
+|   Reg_file/36    |   32   |   32    |      5       | N  |
+|   Reg_file/37    |   32   |   32    |      5       | N  |
+===========================================================
+Presto compilation completed successfully.
+Current design is now '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Reg_file.db:Reg_file'
+Loaded 1 design.
+Current design is 'Reg_file'.
+Reg_file
+read_file -format $file_format RV32I_pipelined.sv
+Loading sverilog file '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/RV32I_pipelined.sv'
+Detecting input file type automatically (-rtl or -netlist).
+Reading with Presto HDL Compiler (equivalent to -rtl option).
+Running PRESTO HDLC
+Compiling source file /home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/RV32I_pipelined.sv
+Presto compilation completed successfully.
+Current design is now '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/RV32I_pipelined.db:RV32I_pipelined'
+Loaded 1 design.
+Current design is 'RV32I_pipelined'.
+RV32I_pipelined
+read_file -format $file_format Sign_extend.sv
+Loading sverilog file '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Sign_extend.sv'
+Detecting input file type automatically (-rtl or -netlist).
+Reading with Presto HDL Compiler (equivalent to -rtl option).
+Running PRESTO HDLC
+Compiling source file /home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Sign_extend.sv
+Warning:  /home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Sign_extend.sv:11: DEFAULT branch of CASE statement cannot be reached. (ELAB-311)
+
+Statistics for case statements in always block at line 9 in file
+	'/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Sign_extend.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            11            |    auto/auto     |
+===============================================
+Presto compilation completed successfully.
+Current design is now '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Sign_extend.db:Sign_extend'
+Loaded 1 design.
+Current design is 'Sign_extend'.
+Sign_extend
+read_file -format $file_format Write_back_register.sv
+Loading sverilog file '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Write_back_register.sv'
+Detecting input file type automatically (-rtl or -netlist).
+Reading with Presto HDL Compiler (equivalent to -rtl option).
+Running PRESTO HDLC
+Compiling source file /home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Write_back_register.sv
+
+Inferred memory devices in process
+	in routine Write_back_register line 34 in file
+		'/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Write_back_register.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|    AHB_A_rf_reg     | Flip-flop |  10   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    RegWriteW_reg    | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|   ResultSrcW_reg    | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+|   ALUResultW_reg    | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    ReadDataW_reg    | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       RdW_reg       | Flip-flop |   5   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    PC_plus4W_reg    | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+| ReadData_AHB_rf_reg | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|   AHB_en_reg_reg    | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|   AHB_en_reg1_reg   | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|    AHB_en_rf_reg    | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Current design is now '/home/IC/Si-vision/Project-AHB/Extended_Project/src/RV32I_pipelined/Write_back_register.db:Write_back_register'
+Loaded 1 design.
+Current design is 'Write_back_register'.
+Write_back_register
+###################### Defining toplevel ###################################
+current_design $top_module
+Current design is 'AHB_multimaster'.
+{AHB_multimaster}
+#################### Liniking All The Design Parts #########################
+puts "###############################################"
+###############################################
+puts "######## Liniking All The Design Parts ########"
+######## Liniking All The Design Parts ########
+puts "###############################################"
+###############################################
+link 
+
+  Linking design 'AHB_multimaster'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (28 designs)              /home/IC/Si-vision/Project-AHB/Extended_Project/src/AHB_multimaster.db, etc
+  scmetro_tsmc_cl013g_rvt_ss_1p08v_125c (library) /home/IC/Si-vision/Project-AHB/Extended_Project/std_cells/scmetro_tsmc_cl013g_rvt_ss_1p08v_125c.db
+  scmetro_tsmc_cl013g_rvt_tt_1p2v_25c (library) /home/IC/Si-vision/Project-AHB/Extended_Project/std_cells/scmetro_tsmc_cl013g_rvt_tt_1p2v_25c.db
+  scmetro_tsmc_cl013g_rvt_ff_1p32v_m40c (library) /home/IC/Si-vision/Project-AHB/Extended_Project/std_cells/scmetro_tsmc_cl013g_rvt_ff_1p32v_m40c.db
+
+1
+#################### Liniking All The Design Parts #########################
+puts "###############################################"
+###############################################
+puts "######## checking design consistency ##########"
+######## checking design consistency ##########
+puts "###############################################"
+###############################################
+check_design >> reports/check_design.rpt
+#################### Define Design Constraints #########################
+puts "###############################################"
+###############################################
+puts "############ Design Constraints #### ##########"
+############ Design Constraints #### ##########
+puts "###############################################"
+###############################################
+source -echo ./cons.tcl
+####################################################################################
+#########################################################
+#### Section 0 : DC Variables ####
+#########################################################
+#################################################################################### 
+# Prevent assign statements in the generated netlist (must be applied before compile command)
+set_fix_multiple_port_nets -all -buffer_constants -feedthroughs
+####################################################################################
+#########################################################
+#### Section 1 : Clock Definition ####
+#########################################################
+#################################################################################### 
+# 1. Master Clock Definitions 
+# 2. Generated Clock Definitions
+# 3. Clock Latencies
+# 4. Clock Uncertainties
+# 5. Clock Transitions
+####################################################################################
+set REF_CLK_NAME MASTER_CLK
+set REF_CLK_PER 20
+set REF_CLK_SETUP_SKEW 0.2
+set REF_CLK_HOLD_SKEW 0.1
+set REF_CLK_LAT 0
+set REF_CLK_RISE 0.05
+set REF_CLK_FALL 0.05
+create_clock -name $REF_CLK_NAME -period $REF_CLK_PER -waveform "0 [expr $REF_CLK_PER/2]" [get_ports HCLK]
+set_clock_uncertainty -setup $REF_CLK_SETUP_SKEW [get_clocks $REF_CLK_NAME]
+set_clock_uncertainty -hold $REF_CLK_HOLD_SKEW  [get_clocks $REF_CLK_NAME]
+set_clock_transition -rise $REF_CLK_RISE  [get_clocks $REF_CLK_NAME]
+set_clock_transition -fall $REF_CLK_FALL  [get_clocks $REF_CLK_NAME]
+set_clock_latency $REF_CLK_LAT [get_clocks $REF_CLK_NAME]
+set_dont_touch_network [get_clocks {MASTER_CLK}]
+####################################################################################
+#########################################################
+#### Section 2 : #set input/output delay on ports ####
+#########################################################
+####################################################################################
+set in1_delay  [expr 0.2*$REF_CLK_PER]
+set out1_delay [expr 0.2*$REF_CLK_PER]
+#Constrain Input Paths
+set_input_delay $in1_delay -clock MASTER_CLK [get_ports Register_File_En]
+set_input_delay $in1_delay -clock MASTER_CLK [get_ports GPIO_En]
+set_input_delay $in1_delay -clock MASTER_CLK [get_ports Timer_En]
+set_input_delay $in1_delay -clock MASTER_CLK [get_ports arbiter_WR]
+set_input_delay $in1_delay -clock MASTER_CLK [get_ports PADDR_B]
+set_input_delay $in1_delay -clock MASTER_CLK [get_ports PWRITE_B]
+set_input_delay $in1_delay -clock MASTER_CLK [get_ports PSIZE_B]
+set_input_delay $in1_delay -clock MASTER_CLK [get_ports PTRANS_B]
+set_input_delay $in1_delay -clock MASTER_CLK [get_ports PBURST_B]
+set_input_delay $in1_delay -clock MASTER_CLK [get_ports PWDATA_B]
+set_input_delay $in1_delay -clock MASTER_CLK [get_ports GPIO_in_portA]
+set_input_delay $in1_delay -clock MASTER_CLK [get_ports GPIO_in_portB]
+set_input_delay $in1_delay -clock MASTER_CLK [get_ports GPIO_in_portC]
+set_input_delay $in1_delay -clock MASTER_CLK [get_ports GPIO_in_portD]
+#Constrain Output Paths
+set_output_delay $out1_delay -clock MASTER_CLK [get_ports PREADY_B]
+set_output_delay $out1_delay -clock MASTER_CLK [get_ports PRESP_B]
+set_output_delay $out1_delay -clock MASTER_CLK [get_ports PRDATA_B]
+set_output_delay $out1_delay -clock MASTER_CLK [get_ports GPIO_out_portA]
+set_output_delay $out1_delay -clock MASTER_CLK [get_ports GPIO_out_portB]
+set_output_delay $out1_delay -clock MASTER_CLK [get_ports GPIO_out_portC]
+set_output_delay $out1_delay -clock MASTER_CLK [get_ports GPIO_out_portD]
+####################################################################################
+#########################################################
+#### Section 3 : Driving cells ####
+#########################################################
+####################################################################################
+set_driving_cell -library scmetro_tsmc_cl013g_rvt_ss_1p08v_125c -lib_cell BUFX2M  -pin Y [get_ports Register_File_En]
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+set_driving_cell -library scmetro_tsmc_cl013g_rvt_ss_1p08v_125c -lib_cell BUFX2M  -pin Y [get_ports GPIO_En]
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+set_driving_cell -library scmetro_tsmc_cl013g_rvt_ss_1p08v_125c -lib_cell BUFX2M  -pin Y [get_ports Timer_En]
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+set_driving_cell -library scmetro_tsmc_cl013g_rvt_ss_1p08v_125c -lib_cell BUFX2M  -pin Y [get_ports arbiter_WR]
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+set_driving_cell -library scmetro_tsmc_cl013g_rvt_ss_1p08v_125c -lib_cell BUFX2M  -pin Y [get_ports PADDR_B]
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+set_driving_cell -library scmetro_tsmc_cl013g_rvt_ss_1p08v_125c -lib_cell BUFX2M  -pin Y [get_ports PWRITE_B]
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+set_driving_cell -library scmetro_tsmc_cl013g_rvt_ss_1p08v_125c -lib_cell BUFX2M  -pin Y [get_ports PSIZE_B]
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+set_driving_cell -library scmetro_tsmc_cl013g_rvt_ss_1p08v_125c -lib_cell BUFX2M  -pin Y [get_ports PTRANS_B]
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+set_driving_cell -library scmetro_tsmc_cl013g_rvt_ss_1p08v_125c -lib_cell BUFX2M  -pin Y [get_ports PBURST_B]
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+set_driving_cell -library scmetro_tsmc_cl013g_rvt_ss_1p08v_125c -lib_cell BUFX2M  -pin Y [get_ports PWDATA_B]
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+set_driving_cell -library scmetro_tsmc_cl013g_rvt_ss_1p08v_125c -lib_cell BUFX2M  -pin Y [get_ports GPIO_in_portA]
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+set_driving_cell -library scmetro_tsmc_cl013g_rvt_ss_1p08v_125c -lib_cell BUFX2M  -pin Y [get_ports GPIO_in_portB]
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+set_driving_cell -library scmetro_tsmc_cl013g_rvt_ss_1p08v_125c -lib_cell BUFX2M  -pin Y [get_ports GPIO_in_portC]
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+set_driving_cell -library scmetro_tsmc_cl013g_rvt_ss_1p08v_125c -lib_cell BUFX2M  -pin Y [get_ports GPIO_in_portD]
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+####################################################################################
+#########################################################
+#### Section 4 : Output load ####
+#########################################################
+####################################################################################
+set_load 0.5 [get_ports PREADY_B]
+set_load 0.5 [get_ports PRESP_B]
+set_load 0.5 [get_ports PRDATA_B]
+set_load 0.5 [get_ports GPIO_out_portA]
+set_load 0.5 [get_ports GPIO_out_portB]
+set_load 0.5 [get_ports GPIO_out_portC]
+set_load 0.5 [get_ports GPIO_out_portD]
+####################################################################################
+#########################################################
+#### Section 5 : Operating Condition ####
+#########################################################
+####################################################################################
+# Define the Worst Library for Max(#setup) analysis
+# Define the Best Library for Min(hold) analysis
+set_operating_conditions -min_library "scmetro_tsmc_cl013g_rvt_ff_1p32v_m40c" -min "scmetro_tsmc_cl013g_rvt_ff_1p32v_m40c" -max_library "scmetro_tsmc_cl013g_rvt_ss_1p08v_125c" -max "scmetro_tsmc_cl013g_rvt_ss_1p08v_125c"
+Using operating conditions 'scmetro_tsmc_cl013g_rvt_ss_1p08v_125c' found in library 'scmetro_tsmc_cl013g_rvt_ss_1p08v_125c'.
+Using operating conditions 'scmetro_tsmc_cl013g_rvt_ff_1p32v_m40c' found in library 'scmetro_tsmc_cl013g_rvt_ff_1p32v_m40c'.
+1
+###################### Mapping and optimization ########################
+puts "###############################################"
+###############################################
+puts "########## Mapping & Optimization #############"
+########## Mapping & Optimization #############
+puts "###############################################"
+###############################################
+compile 
+Information: Evaluating DesignWare library utilization. (UISN-27)
+
+============================================================================
+| DesignWare Building Block Library  |         Version         | Available |
+============================================================================
+| Basic DW Building Blocks           | K-2015.06-DWBB_201506.0 |     *     |
+| Licensed DW Building Blocks        |                         |           |
+============================================================================
+
+
+Information: There are 604 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+
+Warning: Operating condition scmetro_tsmc_cl013g_rvt_ss_1p08v_125c set on design AHB_multimaster has different process,
+voltage and temperatures parameters than the parameters at which target library 
+scmetro_tsmc_cl013g_rvt_tt_1p2v_25c is characterized. Delays may be inaccurate as a result. (OPT-998)
+
+  Beginning Pass 1 Mapping
+  ------------------------
+  Processing 'Timer'
+  Processing 'AHB_slave_if_0'
+Information: The register 'HTRANS_reg_reg[0]' will be removed. (OPT-1207)
+  Processing 'AHB_arbiter_0'
+  Processing 'GPIO'
+  Processing 'Register_File'
+  Processing 'Mux'
+  Processing 'Decoder'
+  Processing 'AHB_lite_master_0'
+  Processing 'Mux_3to1_0'
+  Processing 'Write_back_register'
+  Processing 'Data_Mem'
+  Processing 'Memory_register'
+  Processing 'PC_Adder'
+  Processing 'ALU'
+  Processing 'Mux_2to1_0'
+  Processing 'Execute_register'
+  Processing 'Sign_extend'
+  Processing 'Reg_file'
+  Processing 'Control_Unit'
+  Processing 'Decode_register'
+  Processing 'instruction_mem'
+  Processing 'PC_increment'
+  Processing 'Program_counter'
+  Processing 'Hazard_unit'
+  Processing 'RV32I_pipelined'
+  Processing 'Rst_sync'
+  Processing 'AHB_multimaster'
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+
+  Beginning Implementation Selection
+  ----------------------------------
+  Processing 'Timer_DW01_dec_0'
+  Processing 'Timer_DW01_cmp2_0'
+  Processing 'Timer_DW01_inc_0'
+  Processing 'Timer_DW01_cmp2_1'
+  Processing 'GPIO_DW01_cmp2_0'
+  Processing 'GPIO_DW01_cmp2_1'
+  Processing 'Register_File_DW01_cmp2_0'
+  Processing 'Register_File_DW01_cmp2_1'
+  Processing 'Register_File_DW01_cmp2_2'
+  Processing 'Register_File_DW01_cmp2_3'
+  Processing 'Register_File_DW01_add_0'
+  Processing 'Register_File_DW01_add_1'
+  Processing 'Register_File_DW01_inc_0'
+  Processing 'AHB_lite_master_1_DW01_sub_0'
+  Processing 'AHB_lite_master_1_DW01_sub_1'
+  Processing 'AHB_lite_master_1_DW01_sub_2'
+  Processing 'AHB_lite_master_1_DW01_sub_3'
+  Processing 'AHB_lite_master_1_DW01_sub_4'
+  Processing 'AHB_lite_master_1_DW01_sub_5'
+  Processing 'AHB_lite_master_1_DW01_sub_6'
+  Processing 'AHB_lite_master_1_DW01_sub_7'
+  Processing 'AHB_lite_master_1_DW01_sub_8'
+  Processing 'AHB_lite_master_1_DW01_add_0'
+  Processing 'AHB_lite_master_1_DW01_add_1'
+  Processing 'AHB_lite_master_1_DW01_add_2'
+  Processing 'AHB_lite_master_1_DW01_add_3'
+  Processing 'AHB_lite_master_1_DW01_add_4'
+  Processing 'AHB_lite_master_1_DW01_add_5'
+  Processing 'AHB_lite_master_1_DW01_add_6'
+  Processing 'AHB_lite_master_1_DW01_add_7'
+  Processing 'AHB_lite_master_1_DW01_inc_0'
+  Processing 'AHB_lite_master_1_DW01_inc_1'
+  Processing 'AHB_lite_master_1_DW01_add_8'
+  Processing 'AHB_lite_master_1_DW01_add_9'
+  Processing 'AHB_lite_master_1_DW01_inc_2'
+  Processing 'AHB_lite_master_1_DW01_cmp2_0'
+  Processing 'AHB_lite_master_1_DW01_cmp2_1'
+  Processing 'AHB_lite_master_1_DW01_cmp6_0'
+  Processing 'AHB_lite_master_0_DW01_sub_0'
+  Processing 'AHB_lite_master_0_DW01_sub_1'
+  Processing 'AHB_lite_master_0_DW01_sub_2'
+  Processing 'AHB_lite_master_0_DW01_sub_3'
+  Processing 'AHB_lite_master_0_DW01_sub_4'
+  Processing 'AHB_lite_master_0_DW01_sub_5'
+  Processing 'AHB_lite_master_0_DW01_sub_6'
+  Processing 'AHB_lite_master_0_DW01_sub_7'
+  Processing 'AHB_lite_master_0_DW01_sub_8'
+  Processing 'AHB_lite_master_0_DW01_add_0'
+  Processing 'AHB_lite_master_0_DW01_add_1'
+  Processing 'AHB_lite_master_0_DW01_add_2'
+  Processing 'AHB_lite_master_0_DW01_add_3'
+  Processing 'AHB_lite_master_0_DW01_add_4'
+  Processing 'AHB_lite_master_0_DW01_add_5'
+  Processing 'AHB_lite_master_0_DW01_add_6'
+  Processing 'AHB_lite_master_0_DW01_add_7'
+  Processing 'AHB_lite_master_0_DW01_inc_0'
+  Processing 'AHB_lite_master_0_DW01_inc_1'
+  Processing 'AHB_lite_master_0_DW01_add_8'
+  Processing 'AHB_lite_master_0_DW01_add_9'
+  Processing 'AHB_lite_master_0_DW01_inc_2'
+  Processing 'AHB_lite_master_0_DW01_cmp2_0'
+  Processing 'AHB_lite_master_0_DW01_cmp2_1'
+  Processing 'AHB_lite_master_0_DW01_cmp6_0'
+  Processing 'Data_Mem_DW01_sub_0'
+  Processing 'Data_Mem_DW01_sub_1'
+  Processing 'Data_Mem_DW01_sub_2'
+  Processing 'Data_Mem_DW01_cmp2_0'
+  Processing 'Data_Mem_DW01_cmp2_1'
+  Processing 'Data_Mem_DW01_cmp2_2'
+  Processing 'PC_Adder_DW01_add_0'
+  Processing 'ALU_DW01_cmp2_0'
+  Processing 'ALU_DW01_sub_0'
+  Processing 'ALU_DW01_add_0'
+  Processing 'Reg_file_DW01_cmp6_0'
+  Processing 'PC_increment_DW01_add_0'
+  Processing 'Hazard_unit_DW01_cmp6_0'
+  Processing 'Hazard_unit_DW01_cmp6_1'
+  Processing 'Hazard_unit_DW01_cmp6_2'
+  Processing 'Hazard_unit_DW01_cmp6_3'
+  Processing 'Hazard_unit_DW01_cmp6_4'
+  Processing 'Hazard_unit_DW01_cmp6_5'
+
+  Beginning Mapping Optimizations  (Medium effort)
+  -------------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:01:18 1494039.5   3221.42 14883912.0  443585.8                          
+    0:01:18 1494039.5   3221.42 14883912.0  443585.8                          
+    0:01:19 1500183.0   3221.42 14883885.0  443548.3                          
+    0:01:22 1533045.9      3.63     116.3     657.1                          
+    0:01:26 1561230.2      3.63     116.3     650.8                          
+    0:01:28 1597043.1      3.63     116.3     586.3                          
+    0:01:29 1632325.3      3.63     116.3     468.5                          
+    0:01:46 1668348.8      0.00      -0.0     424.1                          
+    0:01:47 1668348.8      0.00      -0.0     424.1                          
+    0:01:47 1668348.8      0.00      -0.0     424.1                          
+    0:01:47 1668348.8      0.00      -0.0     424.1                          
+    0:01:48 1668348.8      0.00      -0.0     424.1                          
+    0:02:24  852867.5      0.00      -0.0     418.3                          
+    0:02:26  852257.9      0.00      -0.0     418.3                          
+    0:02:33  852257.9      0.00      -0.0     418.3                          
+    0:02:33  852257.9      0.00      -0.0     418.3                          
+    0:02:33  851937.9      0.00      -0.0     418.3                          
+    0:02:33  851937.9      0.00      -0.0     418.3                          
+    0:02:34  851961.4      0.00      -0.0     392.2                          
+    0:02:34  851980.2      0.00      -0.0     366.0                          
+    0:02:34  852008.5      0.00      -0.0     326.8                          
+    0:02:34  852036.7      0.00      -0.0     287.6                          
+    0:02:34  852074.4      0.00      -0.0     248.4                          
+    0:02:35  852102.6      0.00      -0.0     209.2                          
+    0:02:35  852130.8      0.00      -0.0     169.9                          
+    0:02:35  852159.1      0.00      -0.0     130.7                          
+    0:02:35  852187.3      0.00      -0.0      91.5                          
+    0:02:35  852187.3      0.00      -0.0      91.5                          
+
+
+
+  Beginning Delay Optimization Phase
+  ----------------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:02:35  852187.3      0.00      -0.0      91.5                          
+    0:02:35  852187.3      0.00      -0.0      91.5                          
+    0:02:36  851762.5      0.00      -0.0     204.5                          
+
+
+  Beginning Design Rule Fixing  (max_transition)  (max_capacitance)
+  ----------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:02:36  851762.5      0.00      -0.0     204.5                          
+    0:02:37  852137.9      0.00      -0.0       0.0                          
+
+
+  Beginning Area-Recovery Phase  (cleanup)
+  -----------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:02:37  852137.9      0.00      -0.0       0.0                          
+    0:02:37  852137.9      0.00      -0.0       0.0                          
+    0:02:52  850884.7      0.00      -0.0       0.0                          
+    0:02:55  850244.6      0.00      -0.0       0.0                          
+    0:02:56  849721.0      0.00      -0.0       0.0                          
+    0:02:57  849429.1      0.00      -0.0       0.0                          
+    0:02:57  849232.6      0.00      -0.0       0.0                          
+    0:02:57  849080.8      0.00      -0.0       0.0                          
+    0:02:57  848937.3      0.00      -0.0       0.0                          
+    0:02:57  848800.8      0.00      -0.0       0.0                          
+    0:02:57  848667.8      0.00      -0.0       0.0                          
+    0:02:57  848558.4      0.00      -0.0       0.0                          
+    0:02:57  848485.4      0.00      -0.0       0.0                          
+    0:02:58  848376.0      0.00      -0.0       0.0                          
+    0:02:58  848376.0      0.00      -0.0       0.0                          
+    0:02:58  848376.0      0.00      -0.0       0.0                          
+    0:02:58  848361.9      0.00      -0.0       0.0                          
+    0:02:58  848361.9      0.00      -0.0       0.0                          
+    0:02:58  848361.9      0.00      -0.0       0.0                          
+    0:02:58  848361.9      0.00      -0.0       0.0                          
+    0:02:58  848361.9      0.00      -0.0       0.0                          
+    0:02:58  848361.9      0.00      -0.0       0.0                          
+    0:02:59  848584.3      0.00      -0.0       0.0                          
+Loading db file '/home/IC/Si-vision/Project-AHB/Extended_Project/std_cells/scmetro_tsmc_cl013g_rvt_ss_1p08v_125c.db'
+Loading db file '/home/IC/Si-vision/Project-AHB/Extended_Project/std_cells/scmetro_tsmc_cl013g_rvt_tt_1p2v_25c.db'
+Loading db file '/home/IC/Si-vision/Project-AHB/Extended_Project/std_cells/scmetro_tsmc_cl013g_rvt_ff_1p32v_m40c.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+Warning: Design 'AHB_multimaster' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+     Net 'AHB_GPIO_Interface_block/HCLK': 18950 load(s), 1 driver(s)
+1
+##################### Close Formality Setup file ###########################
+set_svf -off
+1
+#############################################################################
+# Write out files
+#############################################################################
+write_file -format verilog -hierarchy -output netlists/$top_module.ddc
+Writing verilog file '/home/IC/Si-vision/Project-AHB/Extended_Project/syn/netlists/AHB_multimaster.ddc'.
+Warning: Verilog 'assign' or 'tran' statements are written out. (VO-4)
+Warning: Verilog writer has added 13 nets to module RV32I_pipelined using SYNOPSYS_UNCONNECTED_ as prefix.  Please use the change_names command to make the correct changes before invoking the verilog writer.  (VO-11)
+Warning: Changed instance name HWDATA_reg[31] to HWDATA_reg[31]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[30] to HWDATA_reg[30]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[29] to HWDATA_reg[29]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[28] to HWDATA_reg[28]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[27] to HWDATA_reg[27]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[26] to HWDATA_reg[26]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[25] to HWDATA_reg[25]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[24] to HWDATA_reg[24]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[23] to HWDATA_reg[23]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[22] to HWDATA_reg[22]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[21] to HWDATA_reg[21]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[20] to HWDATA_reg[20]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[19] to HWDATA_reg[19]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[18] to HWDATA_reg[18]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[17] to HWDATA_reg[17]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[16] to HWDATA_reg[16]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[15] to HWDATA_reg[15]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[14] to HWDATA_reg[14]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[13] to HWDATA_reg[13]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[12] to HWDATA_reg[12]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[11] to HWDATA_reg[11]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[10] to HWDATA_reg[10]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[9] to HWDATA_reg[9]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[8] to HWDATA_reg[8]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[7] to HWDATA_reg[7]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[6] to HWDATA_reg[6]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[5] to HWDATA_reg[5]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[4] to HWDATA_reg[4]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[3] to HWDATA_reg[3]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[2] to HWDATA_reg[2]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[1] to HWDATA_reg[1]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[0] to HWDATA_reg[0]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[31] to HWDATA_reg[31]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[30] to HWDATA_reg[30]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[29] to HWDATA_reg[29]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[28] to HWDATA_reg[28]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[27] to HWDATA_reg[27]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[26] to HWDATA_reg[26]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[25] to HWDATA_reg[25]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[24] to HWDATA_reg[24]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[23] to HWDATA_reg[23]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[22] to HWDATA_reg[22]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[21] to HWDATA_reg[21]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[20] to HWDATA_reg[20]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[19] to HWDATA_reg[19]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[18] to HWDATA_reg[18]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[17] to HWDATA_reg[17]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[16] to HWDATA_reg[16]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[15] to HWDATA_reg[15]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[14] to HWDATA_reg[14]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[13] to HWDATA_reg[13]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[12] to HWDATA_reg[12]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[11] to HWDATA_reg[11]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[10] to HWDATA_reg[10]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[9] to HWDATA_reg[9]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[8] to HWDATA_reg[8]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[7] to HWDATA_reg[7]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[6] to HWDATA_reg[6]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[5] to HWDATA_reg[5]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[4] to HWDATA_reg[4]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[3] to HWDATA_reg[3]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[2] to HWDATA_reg[2]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[1] to HWDATA_reg[1]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[0] to HWDATA_reg[0]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Verilog writer has added 123 nets to module AHB_multimaster using SYNOPSYS_UNCONNECTED_ as prefix.  Please use the change_names command to make the correct changes before invoking the verilog writer.  (VO-11)
+1
+write_file -format verilog -hierarchy -output netlists/$top_module.v
+Writing verilog file '/home/IC/Si-vision/Project-AHB/Extended_Project/syn/netlists/AHB_multimaster.v'.
+Warning: Verilog 'assign' or 'tran' statements are written out. (VO-4)
+Warning: Verilog writer has added 13 nets to module RV32I_pipelined using SYNOPSYS_UNCONNECTED_ as prefix.  Please use the change_names command to make the correct changes before invoking the verilog writer.  (VO-11)
+Warning: Changed instance name HWDATA_reg[31] to HWDATA_reg[31]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[30] to HWDATA_reg[30]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[29] to HWDATA_reg[29]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[28] to HWDATA_reg[28]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[27] to HWDATA_reg[27]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[26] to HWDATA_reg[26]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[25] to HWDATA_reg[25]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[24] to HWDATA_reg[24]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[23] to HWDATA_reg[23]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[22] to HWDATA_reg[22]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[21] to HWDATA_reg[21]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[20] to HWDATA_reg[20]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[19] to HWDATA_reg[19]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[18] to HWDATA_reg[18]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[17] to HWDATA_reg[17]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[16] to HWDATA_reg[16]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[15] to HWDATA_reg[15]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[14] to HWDATA_reg[14]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[13] to HWDATA_reg[13]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[12] to HWDATA_reg[12]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[11] to HWDATA_reg[11]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[10] to HWDATA_reg[10]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[9] to HWDATA_reg[9]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[8] to HWDATA_reg[8]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[7] to HWDATA_reg[7]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[6] to HWDATA_reg[6]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[5] to HWDATA_reg[5]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[4] to HWDATA_reg[4]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[3] to HWDATA_reg[3]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[2] to HWDATA_reg[2]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[1] to HWDATA_reg[1]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[0] to HWDATA_reg[0]_inst in module AHB_lite_master_0. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[31] to HWDATA_reg[31]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[30] to HWDATA_reg[30]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[29] to HWDATA_reg[29]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[28] to HWDATA_reg[28]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[27] to HWDATA_reg[27]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[26] to HWDATA_reg[26]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[25] to HWDATA_reg[25]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[24] to HWDATA_reg[24]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[23] to HWDATA_reg[23]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[22] to HWDATA_reg[22]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[21] to HWDATA_reg[21]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[20] to HWDATA_reg[20]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[19] to HWDATA_reg[19]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[18] to HWDATA_reg[18]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[17] to HWDATA_reg[17]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[16] to HWDATA_reg[16]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[15] to HWDATA_reg[15]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[14] to HWDATA_reg[14]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[13] to HWDATA_reg[13]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[12] to HWDATA_reg[12]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[11] to HWDATA_reg[11]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[10] to HWDATA_reg[10]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[9] to HWDATA_reg[9]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[8] to HWDATA_reg[8]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[7] to HWDATA_reg[7]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[6] to HWDATA_reg[6]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[5] to HWDATA_reg[5]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[4] to HWDATA_reg[4]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[3] to HWDATA_reg[3]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[2] to HWDATA_reg[2]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[1] to HWDATA_reg[1]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Changed instance name HWDATA_reg[0] to HWDATA_reg[0]_inst in module AHB_lite_master_1. Please use the change_names command to make the correct changes before invoking the verilog writer.   (VO-1)
+Warning: Verilog writer has added 123 nets to module AHB_multimaster using SYNOPSYS_UNCONNECTED_ as prefix.  Please use the change_names command to make the correct changes before invoking the verilog writer.  (VO-11)
+1
+write_sdf  sdf/$top_module.sdf
+Information: Annotated 'cell' delays are assumed to include load delay. (UID-282)
+Information: Writing timing information to file '/home/IC/Si-vision/Project-AHB/Extended_Project/syn/sdf/AHB_multimaster.sdf'. (WT-3)
+Information: Updating design information... (UID-85)
+Warning: Design 'AHB_multimaster' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+1
+write_sdc  -nosplit sdc/$top_module.sdc
+1
+####################### reporting ##########################################
+report_area -hierarchy > reports/area.rpt
+report_power -hierarchy > reports/power.rpt
+report_timing -delay_type min -max_paths 20 > reports/hold.rpt
+report_timing -delay_type max -max_paths 20 > reports/setup.rpt
+report_clock -attributes > reports/clocks.rpt
+report_constraint -all_violators -nosplit > reports/constraints.rpt
+#gui_start
+#exit
+dc_shell> EXIT
+Error: unknown command 'EXIT' (CMD-005)
+dc_shell> 
