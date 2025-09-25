@@ -1,1 +1,0 @@
-waive -msg {Port coverage for top design unit 'AHB_multimaster' is: '109' (99.09 %) port(s) not fully constrained}  -rule {  {Setup_port01}  }    -exact 
